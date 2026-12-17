@@ -6,14 +6,14 @@ import JsonLd from "../components/JsonLd";
 import Faq from "../components/Faq";
 import { FAQ_CRM } from "../../datos/faq";
 import AgenteDemo from "../components/AgenteDemo";
-import { MODULOS } from "../../datos/precios";
+import { PRECIO_MINIMO, PLANES_INMO } from "../../datos/precios";
 
-/* Precio del asistente sacado del catálogo: si cambia allí, cambia aquí. */
-const PRECIO_ASISTENTE = MODULOS.flatMap((g) => g.items).find(([n]) => n === "Asistente interno con IA")?.[2];
+/* Los planes que traen el asistente, sacados de precios.js. */
+const CON_ASISTENTE = PLANES_INMO.map((p) => p.nombre).join(" e ");
 
 export const metadata = meta({
   titulo: "CRM para pymes a medida, conectado a WhatsApp",
-  descripcion: "CRM para pymes hecho a tu medida: todos tus clientes en un sitio, chatbot de WhatsApp, recordatorios de citas y seguimiento automático. Desde 59 €/mes, sin permanencia.",
+  descripcion: `CRM para pymes hecho a tu medida: todos tus clientes en un sitio, chatbot de WhatsApp, recordatorios de citas y seguimiento automático. Desde ${PRECIO_MINIMO} €/mes, sin permanencia.`,
   ruta: "/crm",
 });
 
@@ -64,7 +64,7 @@ const BARRAS = [36, 54, 43, 70, 61, 82, 96];
 export default function Crm() {
   return (
     <Reveal>
-      <JsonLd datos={ldServicio({ nombre: "CRM a medida", tipo: "Desarrollo e implantación de CRM", descripcion: "CRM modular a medida para pymes: captar, convertir, gestionar y decidir, con módulos por sector.", ruta: "/crm", desde: [["CRM a medida", 59]] })} />
+      <JsonLd datos={ldServicio({ nombre: "CRM a medida", tipo: "Desarrollo e implantación de CRM", descripcion: "CRM modular a medida para pymes: captar, convertir, gestionar y decidir, con módulos por sector.", ruta: "/crm", desde: [["CRM a medida", PRECIO_MINIMO]] })} />
       <section className="hero">
         <div className="wrap hero-copy">
           <span className="eyebrow rv">CRM para pymes</span>
@@ -191,8 +191,8 @@ export default function Crm() {
             ))}
           </div>
           <div className="cta-row center rv">
-            <Link className="btn ghost" href="/precios#modulos">
-              Ver todos los módulos con su precio
+            <Link className="btn ghost" href="/precios">
+              Ver los planes con su precio
             </Link>
           </div>
         </div>
@@ -212,8 +212,7 @@ export default function Crm() {
               y decides qué puede tocar y qué no.
             </p>
             <p className="agente-plan">
-              Incluido en el plan Pro, o como módulo en cualquier plan por{" "}
-              <span className="nw">{PRECIO_ASISTENTE?.replace("+", "")}</span>.
+              Incluido en los planes {CON_ASISTENTE}.
             </p>
           </div>
           <div className="rv">

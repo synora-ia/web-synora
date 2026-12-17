@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Titular, Email } from "./Legal";
-import { PLANES, PLAN_SOLO, EJEMPLOS } from "@/datos/precios";
+import { TODOS_LOS_PLANES } from "@/datos/precios";
 
 const INTERESES = ["CRM", "Web o app", "Automatizaciones", "Auditoría", "Aún no lo sé"];
 
@@ -34,17 +34,13 @@ export default function FormContacto() {
     if (m && POR_MOTIVO[m]) setInteres([POR_MOTIVO[m]]);
     /* Desde un plan de /precios: el mensaje empieza ya escrito con el plan,
        y la persona solo tiene que completarlo. */
-    const plan = [...PLANES, PLAN_SOLO].find((p) => p.id === q.get("plan"));
-    /* Desde un ejemplo de /precios («Quiero este»): el ejemplo con sus
-       piezas y su cuota, sacados de los mismos datos que la tarjeta. */
-    const ej = EJEMPLOS.find((x) => x.id === q.get("ejemplo"));
-    const texto = ej
-      ? `Me interesa algo como el ejemplo «${ej.quien}»: ${ej.piezas.map(([n]) => n).join(" + ")} (${ej.piezas.reduce((t, [, n]) => t + n, 0)} €/mes). `
-      : plan
-        ? `Me interesa el plan ${plan.nombre}. `
-        : m === "precio"
-          ? "Quiero saber cuánto me costaría. "
-          : "";
+    const plan = TODOS_LOS_PLANES.find((p) => p.id === q.get("plan"));
+    const anual = q.get("pago") === "anual";
+    const texto = plan
+      ? `Me interesa el plan ${plan.nombre}${anual ? ", con pago anual" : ""}. `
+      : m === "precio"
+        ? "Quiero saber qué plan me encaja. "
+        : "";
     if (texto) setF((x) => (x.consulta ? x : { ...x, consulta: texto }));
   }, []);
 

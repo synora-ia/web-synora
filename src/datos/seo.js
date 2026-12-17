@@ -10,7 +10,7 @@
    por debajo de ~60 caracteres para que no se corten. Descripciones: entre
    ~120 y 160, con una razón para pulsar. */
 import { TITULAR } from "./titular";
-import { PLANES, PLAN_SOLO } from "./precios";
+import { TODOS_LOS_PLANES } from "./precios";
 
 export const SITIO = {
   url: "https://synora.es",
@@ -70,10 +70,10 @@ export function ldEmpresa() {
   org.hasOfferCatalog = {
     "@type": "OfferCatalog",
     name: "Planes del CRM de Synora",
-    itemListElement: [...PLANES, PLAN_SOLO].map((p) => ({
+    itemListElement: TODOS_LOS_PLANES.map((p) => ({
       "@type": "Offer",
       name: `Plan ${p.nombre}`,
-      description: p.para,
+      description: p.para ?? `CRM para cualquier negocio: contactos, embudo y tareas. ${p.usuarios === 1 ? "1 usuario" : `${p.usuarios} usuarios`}.`,
       price: p.cuota,
       priceCurrency: "EUR",
       priceSpecification: { "@type": "UnitPriceSpecification", price: p.cuota, priceCurrency: "EUR", unitText: "MONTH", valueAddedTaxIncluded: false },

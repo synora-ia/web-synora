@@ -2,7 +2,7 @@
    (ChatGPT, Claude, Perplexity, Gemini…), siguiendo la propuesta llmstxt.org.
    Se genera desde los mismos datos que la web (precios.js, faq.js), así que
    si cambia un precio, cambia aquí también. Se construye al compilar. */
-import { PLANES, PLAN_SOLO, USUARIO_EXTRA, A_MEDIDA, SIN_CRM, FAQ_PRECIOS, NOTA_IVA } from "../../datos/precios";
+import { PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, MESES_ANUAL, A_MEDIDA, SIN_CRM, FAQ_PRECIOS, NOTA_IVA } from "../../datos/precios";
 import { FAQ_CRM, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
 import { SITIO } from "../../datos/seo";
 import { TITULAR } from "../../datos/titular";
@@ -13,8 +13,11 @@ const U = SITIO.url;
 const preguntas = (lista) => lista.map(([q, a]) => `### ${q}\n\n${a}`).join("\n\n");
 
 export function GET() {
-  const planes = [...PLANES, PLAN_SOLO]
-    .map((p) => `- **${p.nombre}** · ${p.cuota} €/mes · ${p.usuarios === 1 ? "1 usuario" : `hasta ${p.usuarios} usuarios`} · puesta en marcha ${p.puesta}. ${p.para}`)
+  const inmo = PLANES_INMO
+    .map((p) => `- **${p.nombre}** · ${p.cuota} €/mes · hasta ${p.usuarios} usuarios. ${p.para} ${p.base ? `${p.base} ` : "Incluye: "}${p.incluye.join("; ")}.${p.extra ? ` Se le puede añadir: ${p.extra.nombre}, ${p.extra.cuota} €/mes.` : ""}`)
+    .join("\n");
+  const general = PLANES_CRM
+    .map((p) => `- **${p.nombre}** · ${p.cuota} €/mes · ${p.usuarios === 1 ? "1 usuario" : `${p.usuarios} usuarios`}.`)
     .join("\n");
   const proyectos = A_MEDIDA.map((x) => `- **${x.nombre}** · ${x.precio}. ${x.texto}${x.extra ? ` ${x.extra}` : ""}`).join("\n");
   const cuotas = SIN_CRM.map(([n, t, p]) => `- **${n}** · ${p}. ${t}.`).join("\n");
@@ -33,14 +36,20 @@ Lo que la distingue: el CRM es suyo (no una plantilla de terceros) y se monta po
 - [CRM a medida](${U}/crm): el CRM modular para pymes, con módulos por sector (también inmobiliarias).
 - [Webs, tiendas y apps](${U}/desarrollo): desarrollo web a medida, tiendas online y apps PWA para Android e iOS.
 - [Automatizaciones](${U}/automatizaciones): integración de WhatsApp, correo, calendarios, programas de gestión, TPV y facturación.
-- [Precios](${U}/precios): todos los planes, módulos y proyectos con su precio.
+- [Precios](${U}/precios): todos los planes y proyectos con su precio.
 - [Contacto](${U}/contacto): pedir la media hora gratis.
 
-## Planes del CRM
+## Planes del CRM inmobiliario
 
-${planes}
+${inmo}
 
-Cada usuario más: ${USUARIO_EXTRA} €/mes. Sin permanencia: se paga mes a mes. El consumo de IA (chatbots, asistente) va según uso y se estima antes de empezar. ${NOTA_IVA}
+## Planes del CRM para cualquier negocio
+
+Contactos, embudo y tareas, sin los módulos inmobiliarios.
+
+${general}
+
+Cada usuario más: ${USUARIO_EXTRA} €/mes. Puesta en marcha y migración gratis. Sin permanencia. Pago mensual, o anual pagando ${MESES_ANUAL} meses por 12. Cada plan trae su saldo de IA al mes. ${NOTA_IVA}
 
 ## Proyectos a medida
 

@@ -868,6 +868,51 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
 .nw{white-space:nowrap}
 .planes-nota{margin:28px auto 0;max-width:60ch;text-align:center;font-size:.9rem;color:var(--t2)}
 @media(max-width:900px){.planes{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}}
+/* Dos planes inmobiliarios: la fila más estrecha, centrada sobre la palabra. */
+.planes.dos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}
+/* Con o sin etiqueta, el nombre a la misma altura en las dos. */
+.planes.dos .plan-top{min-height:26px}
+@media(max-width:900px){.planes.dos{grid-template-columns:minmax(0,1fr);max-width:480px}}
+/* Precio: el grande sin IVA; debajo, con IVA y (en anual) lo que ahorras. */
+.precio{display:flex;flex-direction:column;gap:6px}
+.precio-iva,.precio-ahorro{font-size:.86rem;color:var(--t2)}
+.precio-ahorro{color:var(--t1)}
+.plan-base{font-weight:600}
+.plan-extra{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;
+  padding-top:16px;border-top:1px solid var(--line);font-size:.88rem;color:var(--t2)}
+.plan-extra b{font-weight:600;color:var(--t1)}
+/* Mensual · Anual. Píldora con la elegida invertida, como el botón. */
+.pago-fila{position:relative;z-index:1;display:flex;justify-content:center;margin-top:24px}
+.pago{display:inline-flex;gap:2px;padding:4px;border:1px solid var(--line-2);border-radius:999px;
+  background:color-mix(in srgb,var(--void) 68%,transparent)}
+.pago button{font:inherit;font-size:.88rem;font-weight:600;height:38px;padding:0 18px;border:0;border-radius:999px;
+  background:transparent;color:var(--t2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.pago button:hover{color:var(--t1)}
+.pago button[aria-pressed="true"]{background:var(--btn-bg);color:var(--btn-fg)}
+.pago button:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.pago-regalo{font-family:var(--fm);font-size:.68rem;font-weight:400;letter-spacing:.06em;padding:2px 8px;border-radius:999px;
+  background:color-mix(in srgb,var(--acento) 18%,transparent);color:var(--acento)}
+.pago button[aria-pressed="true"] .pago-regalo{background:color-mix(in srgb,var(--btn-fg) 10%,transparent);color:var(--btn-fg)}
+/* Lo que vale para todos los planes: franja de cuatro cifras. */
+.cifras-precio{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:32px auto 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cifras-precio div{display:flex;flex-direction:column-reverse;gap:2px;padding:18px 16px 18px 0}
+.cifras-precio dd{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
+.cifras-precio dt{font-size:.82rem;color:var(--t2)}
+@media(max-width:900px){.cifras-precio{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* CRM para cualquier negocio: cuatro tarjetas pequeñas. */
+.plan-mini{display:flex;flex-direction:column;gap:12px}
+.plan-mini .plan-precio{flex-wrap:wrap;column-gap:5px}
+.plan-mini .plan-precio b{font-size:1.9rem;white-space:nowrap}
+.plan-mini .plan-cta{margin-top:auto}
+/* Ejemplo de factura: concepto a la izquierda, importe a la derecha. */
+.factura{gap:0}
+.fac-fila{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.fac-fila:first-child{border-top:0;padding-top:0}
+.fac-fila:last-child{padding-bottom:0}
+.fac-n{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.fac-total{font-size:1.1rem;font-weight:700;color:var(--t1)}
+.chips-izq{justify-content:flex-start}
 
 /* Catálogo de módulos: nombre y para qué a la izquierda, precio a la derecha. */
 .precio-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -882,25 +927,6 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
 .agente-cta{justify-content:center}
 .agente-plan{font-family:var(--fm);font-size:.8rem;letter-spacing:.04em;color:var(--t2)}
 .medida-extra{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem;color:var(--t1)}
-/* Plan Solo: franja bajo los tres planes, misma transparencia. */
-.plan-solo{position:relative;z-index:1;margin-top:16px;display:flex;align-items:center;gap:clamp(16px,3vw,32px);
-  padding:18px clamp(20px,2.6vw,28px);border-radius:var(--r-lg);border:1px solid var(--line-2);
-  background:color-mix(in srgb,var(--void) 68%,transparent);box-shadow:var(--dash-shadow)}
-.ps-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.ps-txt b{font-weight:700;font-size:1rem;color:var(--t1)}
-.ps-txt > span{font-size:.9rem;color:var(--t2)}
-.ps-precio{display:flex;align-items:baseline;gap:5px;flex:none}
-.ps-precio b{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.ps-precio span{color:var(--t2);font-size:.9rem}
-.plan-solo .btn{flex:none}
-@media(max-width:900px){.plan-solo{max-width:480px;margin-inline:auto;flex-direction:column;align-items:stretch;text-align:left}
-  .plan-solo .btn{justify-content:center}}
-/* Ejemplos: piezas a la izquierda y su precio a la derecha, total abajo. */
-.ejemplo{display:flex;flex-direction:column;gap:12px}
-.ej-total{margin-top:auto;display:flex;align-items:baseline;gap:5px;padding-top:12px;border-top:1px solid var(--line)}
-.ej-total b{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
-.ej-total span{color:var(--t2);font-size:.9rem}
-.ej-cta{justify-content:center;width:100%}
 .medida-precio{font-size:1.9rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;color:var(--t1)}
 
 /* Preguntas: <details> nativo, sin JavaScript; el + gira a × al abrir. */
@@ -967,6 +993,7 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
   button.theme svg{width:18px;height:18px}
   .legal-nav a{padding:12px 16px}
   .form-chips .chip{min-height:44px}
+  .pago button{height:44px}
   .agente-pausa{width:44px;height:44px}
   /* En móvil la esfera más pequeña, para que se vea a la vez que la
      conversación que tiene debajo. */

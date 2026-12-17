@@ -4,9 +4,10 @@
    de pyme, a Google o a un asistente de IA: que la respuesta esté aquí, escrita
    de una vez y con las cifras de precios.js, es lo que hace que nos citen.
    Solo respuestas que la web ya sostiene en otro sitio. */
-import { PLANES, PLAN_SOLO, A_MEDIDA, SIN_CRM, USUARIO_EXTRA } from "./precios";
+import { PLANES_INMO, PLANES_CRM, A_MEDIDA, SIN_CRM, USUARIO_EXTRA, MESES_ANUAL } from "./precios";
 
-const plan = (id) => PLANES.find((p) => p.id === id);
+const plan = (id) => [...PLANES_INMO, ...PLANES_CRM].find((p) => p.id === id);
+const lista = (xs) => xs.slice(0, -1).join(", ") + " y " + xs.at(-1);
 const proyecto = (n) => A_MEDIDA.find((x) => x.nombre === n)?.precio;
 const cuota = (n) => SIN_CRM.find(([x]) => x === n)?.[2];
 
@@ -16,9 +17,9 @@ export const FAQ_CRM = [
   ["¿En qué se diferencia el CRM de Synora de uno de suscripción?",
     "Es nuestro, no una plantilla de terceros. Se monta por módulos según cómo trabaja tu negocio, se conecta con las herramientas que ya usas y, si te falta algo que no existe en ningún catálogo, podemos crear ese módulo."],
   ["¿Cuánto cuesta el CRM de Synora?",
-    `El plan Esencial cuesta ${plan("esencial").cuota} €/mes con ${plan("esencial").usuarios} usuarios; Crecimiento, ${plan("crecimiento").cuota} €/mes con ${plan("crecimiento").usuarios} usuarios y chatbot de WhatsApp; y Pro, ${plan("pro").cuota} €/mes con ${plan("pro").usuarios} usuarios y asistente con IA. Para quien trabaja solo, el plan ${PLAN_SOLO.nombre} cuesta ${PLAN_SOLO.cuota} €/mes. Cada usuario más, ${USUARIO_EXTRA} €/mes. Sin permanencia y sin IVA; la puesta en marcha se paga una vez y el consumo de IA va según uso.`],
+    `Para inmobiliarias, ${lista(PLANES_INMO.map((p) => `${p.nombre} cuesta ${p.cuota} €/mes con hasta ${p.usuarios} usuarios`))}. Para cualquier otro negocio, el CRM cuesta ${lista(PLANES_CRM.map((p) => `${p.cuota} €/mes con ${p.usuarios === 1 ? "1 usuario" : `${p.usuarios} usuarios`} (${p.nombre})`))}. Cada usuario más, ${USUARIO_EXTRA} €/mes. Todo sin IVA y sin permanencia; la puesta en marcha es gratis, cada plan trae su saldo de IA al mes y pagando al año tienes 12 meses por ${MESES_ANUAL}.`],
   ["¿Puedo tener un CRM conectado a WhatsApp Business?",
-    "Sí. El plan Crecimiento incluye un chatbot de WhatsApp que atiende a cualquier hora, responde con la información de tu negocio y deja apuntado cada contacto en el CRM; en los demás planes se puede añadir como módulo."],
+    `Sí. El plan ${plan("inmo-completo").nombre} incluye un bot de WhatsApp que atiende a cualquier hora, responde con la información de tu negocio y deja apuntado cada contacto en el CRM, y un bot de correo que pasa los contactos al WhatsApp. En ${plan("inmo-esencial").nombre} se añaden los dos por ${plan("inmo-esencial").extra.cuota} €/mes.`],
   ["¿Sirve como CRM para mi sector?",
     "Sí: se monta por módulos según cómo trabaja cada negocio. Sirve para inmobiliarias, clínicas (dentales, de fisioterapia o estética), asesorías y gestorías, gimnasios o restaurantes, entre otros. Para inmobiliarias hay además módulos propios: tasación con IA, captador de propietarios particulares, cruce de clientes con inmuebles y publicación en la web y en portales."],
 ];

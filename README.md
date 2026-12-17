@@ -116,10 +116,10 @@ revise la gestoría o un abogado cuando estén los datos reales.
   Ahí van también `telefono` y `redes` (Instagram, LinkedIn, Google Business):
   salen solos en los datos estructurados y en `/llms.txt`.
 - Poner `CONTACTO_WEBHOOK_URL` en el alojamiento (el n8n de producción).
-- **Precios** (`src/datos/precios.js`): sin confirmar el plan Solo (59 € y su
-  puesta en marcha), la automatización desde 250 € y las cuotas aparte
-  (chatbot por su cuenta y mantenimientos). Confirmar también que van sin IVA
-  (`NOTA_IVA`).
+- **Precios** (`src/datos/precios.js`): tarifa de diciembre de 2026 (planes
+  inmobiliarios y de CRM general, pago mensual o anual, sin IVA). El precio de
+  fundador es interno y no se publica. Sin confirmar: la automatización desde
+  250 € y las cuotas aparte (chatbot por su cuenta y mantenimientos).
 - Portada: decidir la comparativa «Sin/Con Synora» (repite «Un lunes») y los
   sectores (sin enlace; solo inmobiliarias y clínicas tienen ejemplo de precio).
 - Sustituye a synora.es sin redirecciones (decidido: la web actual no tiene
