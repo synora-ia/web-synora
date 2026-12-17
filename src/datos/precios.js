@@ -69,12 +69,14 @@ export const PLANES_INMO = [
 ];
 
 /* CRM para cualquier negocio: contactos, embudo y tareas, sin los módulos
-   inmobiliarios. Solo cambia cuántas personas lo usan. */
+   inmobiliarios. Solo cambia cuántas personas lo usan. En /precios van tres
+   en fila y Solo (`solo: true`) en una franja debajo. */
+const CRM_INCLUYE = ["Contactos y su historial", "Embudo de ventas", "Tareas del equipo"];
 export const PLANES_CRM = [
-  { id: "solo", nombre: "Solo", usuarios: 1, cuota: 39 },
-  { id: "esencial", nombre: "Esencial", usuarios: 2, cuota: 59 },
-  { id: "crecimiento", nombre: "Crecimiento", usuarios: 5, cuota: 99 },
-  { id: "pro", nombre: "Pro", usuarios: 10, cuota: 129 },
+  { id: "solo", nombre: "Solo", usuarios: 1, cuota: 39, solo: true, para: "Para quien trabaja por su cuenta." },
+  { id: "esencial", nombre: "Esencial", usuarios: 2, cuota: 59, para: "Para ordenar el día a día de un negocio pequeño.", incluye: CRM_INCLUYE },
+  { id: "crecimiento", nombre: "Crecimiento", usuarios: 5, cuota: 99, destacado: true, etiqueta: "Recomendado", para: "Para un equipo que ya no cabe en una hoja de cálculo.", incluye: CRM_INCLUYE },
+  { id: "pro", nombre: "Pro", usuarios: 10, cuota: 129, para: "Para varias personas o varias oficinas.", incluye: CRM_INCLUYE },
 ];
 
 export const TODOS_LOS_PLANES = [...PLANES_INMO, ...PLANES_CRM];

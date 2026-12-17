@@ -67,69 +67,90 @@ export function ElegirPago({ className = "" }) {
   );
 }
 
-export function PlanesInmo() {
+const usuarios = (n) => (n === 1 ? "1 usuario" : `Hasta ${n} usuarios`);
+
+/* Una tarjeta de plan: nombre, precio, para quién, puesta en marcha, lo
+   que incluye y el botón. `lista` ya trae los usuarios donde tocan. */
+function Plan({ p, lista }) {
   const { anual } = useContext(Pago);
-  const destacado = Math.max(0, PLANES_INMO.findIndex((p) => p.destacado));
   return (
-    <Carrusel clase="planes dos" inicio={destacado} rv={false}>
+    <article className={`plan rv${p.destacado ? " plan-dest" : ""}`}>
+      <div className="plan-top">
+        <h2 className="plan-nombre">{p.nombre}</h2>
+        {p.etiqueta && <span className="plan-tag">{p.etiqueta}</span>}
+      </div>
+      <Precio cuota={p.cuota} />
+      <p className="plan-para">{p.para}</p>
+      <p className="plan-puesta">Puesta en marcha · gratis</p>
+      <ul className="plan-lista">
+        {p.base && <li className="plan-base">{p.base}</li>}
+        {lista.map((i) => (
+          <li key={i}>
+            <Check />
+            {i}
+          </li>
+        ))}
+      </ul>
+      {p.extra && (
+        <p className="plan-extra">
+          <span>Añade el {p.extra.nombre.charAt(0).toLowerCase() + p.extra.nombre.slice(1)}</span>
+          <b className="nw">
+            +{eur(anual ? p.extra.cuota * MESES_ANUAL : p.extra.cuota)}
+            {anual ? "/año" : "/mes"} + IVA
+          </b>
+        </p>
+      )}
+      <Link
+        className={`btn plan-cta${p.destacado ? "" : " ghost"}`}
+        href={conPago(`/contacto?motivo=crm&plan=${p.id}`, anual)}
+      >
+        Empezar con {p.nombre}
+      </Link>
+    </article>
+  );
+}
+
+const iDestacado = (lista) => Math.max(0, lista.findIndex((p) => p.destacado));
+
+export function PlanesInmo() {
+  return (
+    <Carrusel clase="planes dos" inicio={iDestacado(PLANES_INMO)} rv={false}>
       {PLANES_INMO.map((p) => (
-        <article key={p.id} className={`plan rv${p.destacado ? " plan-dest" : ""}`}>
-          <div className="plan-top">
-            <h2 className="plan-nombre">{p.nombre}</h2>
-            {p.etiqueta && <span className="plan-tag">{p.etiqueta}</span>}
-          </div>
-          <Precio cuota={p.cuota} />
-          <p className="plan-para">{p.para}</p>
-          <p className="plan-puesta">Puesta en marcha · gratis</p>
-          <ul className="plan-lista">
-            {p.base && <li className="plan-base">{p.base}</li>}
-            {[...p.incluye, `Hasta ${p.usuarios} usuarios`].map((i) => (
-              <li key={i}>
-                <Check />
-                {i}
-              </li>
-            ))}
-          </ul>
-          {p.extra && (
-            <p className="plan-extra">
-              <span>Añade el {p.extra.nombre.charAt(0).toLowerCase() + p.extra.nombre.slice(1)}</span>
-              <b className="nw">
-                +{eur(anual ? p.extra.cuota * MESES_ANUAL : p.extra.cuota)}
-                {anual ? "/año" : "/mes"} + IVA
-              </b>
-            </p>
-          )}
-          <Link
-            className={`btn plan-cta${p.destacado ? "" : " ghost"}`}
-            href={conPago(`/contacto?motivo=crm&plan=${p.id}`, anual)}
-          >
-            Empezar con {p.nombre}
-          </Link>
-        </article>
+        <Plan key={p.id} p={p} lista={[...p.incluye, usuarios(p.usuarios)]} />
       ))}
     </Carrusel>
   );
 }
 
+/* CRM general: tres planes en fila y Solo en una franja debajo, para no
+   romper la fila de tres. */
 export function PlanesCrm() {
   const { anual } = useContext(Pago);
+  const fila = PLANES_CRM.filter((p) => !p.solo);
+  const solo = PLANES_CRM.find((p) => p.solo);
   return (
-    <Carrusel clase="planes cuatro" rv={false}>
-      {PLANES_CRM.map((p) => (
-        <article className="plan plan-mini rv" key={p.id}>
-          <h2 className="plan-nombre">{p.nombre}</h2>
-          <Precio cuota={p.cuota} />
-          <p className="plan-para">{p.usuarios === 1 ? "Para 1 usuario" : `Hasta ${p.usuarios} usuarios`}</p>
-          <Link
-            className="btn ghost plan-cta"
-            href={conPago(`/contacto?motivo=crm&plan=${p.id}`, anual)}
-            aria-label={`Empezar con ${p.nombre}`}
-          >
-            Empezar
+    <>
+      <Carrusel clase="planes" inicio={iDestacado(fila)} rv={false}>
+        {fila.map((p) => (
+          <Plan key={p.id} p={p} lista={[usuarios(p.usuarios), ...p.incluye]} />
+        ))}
+      </Carrusel>
+      {solo && (
+        <div className="plan-solo rv">
+          <div className="ps-txt">
+            <b>¿Trabajas por tu cuenta?</b>
+            <span>
+              Plan {solo.nombre}: el mismo CRM para {usuarios(solo.usuarios).toLowerCase()}, con la
+              puesta en marcha gratis.
+            </span>
+          </div>
+          <Precio cuota={solo.cuota} />
+          <Link className="btn ghost" href={conPago(`/contacto?motivo=crm&plan=${solo.id}`, anual)}>
+            Empezar con {solo.nombre}
           </Link>
-        </article>
-      ))}
-    </Carrusel>
+        </div>
+      )}
+    </>
   );
 }
 

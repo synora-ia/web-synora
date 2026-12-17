@@ -1,13 +1,11 @@
 import Link from "next/link";
-import Carrusel from "../components/Carrusel";
-import Plegable from "../components/Plegable";
 import Pregunta from "../components/Pregunta";
 import Reveal from "../components/Reveal";
 import JsonLd from "../components/JsonLd";
 import { PagoProvider, ElegirPago, PlanesInmo, PlanesCrm, Factura } from "../components/Tarifas";
 import { meta } from "../../datos/seo";
 import {
-  PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, A_MEDIDA, SIN_CRM, EJEMPLO, FAQ_PRECIOS, NOTA_IVA, eur,
+  PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, EJEMPLO, FAQ_PRECIOS, NOTA_IVA, eur,
 } from "../../datos/precios";
 
 const desde = (lista) => Math.min(...lista.map((p) => p.cuota));
@@ -15,7 +13,7 @@ const desde = (lista) => Math.min(...lista.map((p) => p.cuota));
 export const metadata = meta({
   titulo: "Precios del CRM para pymes e inmobiliarias",
   descripcion:
-    `CRM para cualquier negocio desde ${desde(PLANES_CRM)} €/mes y CRM inmobiliario desde ${desde(PLANES_INMO)} €/mes, sin permanencia y con la puesta en marcha incluida. Webs, apps y automatizaciones con precio cerrado.`,
+    `CRM para cualquier negocio desde ${desde(PLANES_CRM)} €/mes y CRM inmobiliario desde ${desde(PLANES_INMO)} €/mes, sin permanencia, con la puesta en marcha incluida y pago mensual o anual.`,
   ruta: "/precios",
 });
 
@@ -107,43 +105,6 @@ export default function Precios() {
           </div>
         </section>
       </PagoProvider>
-
-      <section id="a-medida">
-        <div className="wrap stack">
-          <div className="head center rv">
-            <span className="eyebrow">Webs, apps y automatizaciones</span>
-            <h2 className="sheen">Lo que va aparte de la cuota</h2>
-            <p className="lead">
-              Con precio cerrado y por escrito antes de empezar.
-            </p>
-          </div>
-          <Carrusel clase="grid g4">
-            {A_MEDIDA.map((x) => (
-              <div className="card medida" key={x.nombre}>
-                <h3>{x.nombre}</h3>
-                <p className="medida-precio">{x.precio}</p>
-                <p className="dim">{x.texto}</p>
-                {x.extra && <p className="medida-extra">{x.extra}</p>}
-              </div>
-            ))}
-          </Carrusel>
-          {/* Plegado, para no llenar la página de cifras. Se abre solo al
-              llegar con /precios#cuotas. */}
-          <Plegable id="cuotas" className="rv" resumen="Ver los mantenimientos y cuotas aparte">
-            <ul className="precio-lista">
-              {SIN_CRM.map(([nombre, texto, precio]) => (
-                <li key={nombre}>
-                  <span className="pl-txt">
-                    <b>{nombre}</b>
-                    <span>{texto}</span>
-                  </span>
-                  <span className="pl-precio">{precio}</span>
-                </li>
-              ))}
-            </ul>
-          </Plegable>
-        </div>
-      </section>
 
       <section id="dudas">
         <div className="wrap stack">

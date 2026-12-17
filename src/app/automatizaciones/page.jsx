@@ -230,9 +230,6 @@ export default function Automatizaciones() {
               <Link className="btn" href="/contacto?motivo=automatizaciones">
                 Contar mi proceso
               </Link>
-              <Link className="btn ghost" href="/precios#a-medida">
-                Ver precios
-              </Link>
             </div>
           </div>
         </div>
