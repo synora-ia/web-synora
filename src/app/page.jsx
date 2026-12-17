@@ -3,6 +3,7 @@ import Carrusel from "./components/Carrusel";
 import Reveal from "./components/Reveal";
 import { meta, ldEmpresa } from "../datos/seo";
 import JsonLd from "./components/JsonLd";
+import { PLANES_INMO } from "../datos/precios";
 
 export const metadata = meta({
   titulo: "CRM, páginas web y automatizaciones para pymes · Synora",
@@ -61,14 +62,15 @@ const COMPARATIVA = [
   ["Crecer", "Más volumen, más gente.", "Más volumen, el mismo equipo."],
 ];
 
-/* Un día cualquiera, con lo que hacen los planes que más se contratan
-   (Esencial y Crecimiento). Sustituye a la demo del asistente, que es de
-   Pro y ahora vive en /crm. Nada de cifras que no se puedan cumplir. */
+/* Un día cualquiera de un agente, con lo que traen los planes
+   inmobiliarios: lo automático (bots, captador) solo está en ellos. El
+   nombre del plan sale de precios.js. Nada de cifras que no se puedan cumplir. */
+const plan = (id) => PLANES_INMO.find((p) => p.id === id).nombre;
 const LUNES = [
-  ["08:05", "Recordatorio enviado", "Tu cliente de las 10:00 recibe el aviso de su cita sin que nadie lo mande.", "Esencial"],
-  ["13:20", "Contacto nuevo, ya atendido", "Alguien escribe desde tu web: entra solo en el CRM y recibe respuesta al momento.", "Esencial"],
-  ["17:30", "Nadie se enfría", "Un interesado lleva tres días sin noticias y el seguimiento le escribe por ti.", "Crecimiento"],
-  ["23:40", "WhatsApp a deshora", "Te preguntan cuando ya has cerrado. El chatbot responde y deja la cita apuntada.", "Crecimiento"],
+  ["08:05", "Un propietario a la vista", "El captador encuentra en Idealista un piso de un particular y te avisa antes de que llegue la competencia.", plan("inmo-completo")],
+  ["11:40", "Publicado y traducido", "Das de alta un piso y sale en Idealista y en los portales, con la ficha ya traducida.", plan("inmo-esencial")],
+  ["17:30", "Se lo preguntas de camino", "Entre visita y visita, le pides por voz al asistente qué tienes mañana y te lo dice.", plan("inmo-esencial")],
+  ["23:40", "WhatsApp a deshora", "Preguntan por un piso cuando ya has cerrado. El bot responde y deja el contacto en el CRM.", plan("inmo-completo")],
 ];
 
 /* El proceso de todo el sitio vive aquí (#pasos); Automatizaciones enlaza
@@ -168,9 +170,9 @@ export default function Inicio() {
         <div className="wrap split">
           <div className="head rv">
             <span className="eyebrow">Un día cualquiera</span>
-            <h2 className="sheen">Un lunes en tu negocio</h2>
+            <h2 className="sheen">Un lunes en tu inmobiliaria</h2>
             <p className="lead">
-              Lo que pasa solo mientras tú atiendes a tus clientes.
+              Lo que pasa solo mientras tú enseñas pisos.
             </p>
             <div className="cta-row">
               <Link className="btn ghost" href="/precios">
