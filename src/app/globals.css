@@ -870,6 +870,9 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
 @media(max-width:900px){.planes{grid-template-columns:minmax(0,1fr);max-width:480px;margin-inline:auto}}
 /* Dos planes inmobiliarios: la fila más estrecha, centrada sobre la palabra. */
 .planes.dos{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px;margin-inline:auto}
+/* Cuatro planes de CRM general en la cabecera: tarjetas cortas. */
+.planes.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.planes.cuatro{grid-template-columns:repeat(2,minmax(0,1fr));max-width:none}}
 /* Con o sin etiqueta, el nombre a la misma altura en las dos. */
 .planes.dos .plan-top{min-height:26px}
 @media(max-width:900px){.planes.dos{grid-template-columns:minmax(0,1fr);max-width:480px}}
@@ -894,16 +897,15 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
   background:color-mix(in srgb,var(--acento) 18%,transparent);color:var(--acento)}
 .pago button[aria-pressed="true"] .pago-regalo{background:color-mix(in srgb,var(--btn-fg) 10%,transparent);color:var(--btn-fg)}
 /* Lo que vale para todos los planes: franja de cuatro cifras. */
-.cifras-precio{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:32px auto 0;
+.cifras-precio{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:32px 0 0;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cifras-precio div{display:flex;flex-direction:column-reverse;gap:2px;padding:18px 16px 18px 0}
 .cifras-precio dd{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.02em;color:var(--t1)}
 .cifras-precio dt{font-size:.82rem;color:var(--t2)}
 @media(max-width:900px){.cifras-precio{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* CRM para cualquier negocio: cuatro tarjetas pequeñas. */
-.plan-mini{display:flex;flex-direction:column;gap:12px}
 .plan-mini .plan-precio{flex-wrap:wrap;column-gap:5px}
 .plan-mini .plan-precio b{font-size:1.9rem;white-space:nowrap}
+.plan-mini .plan-para{min-height:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .plan-mini .plan-cta{margin-top:auto}
 /* Ejemplo de factura: concepto a la izquierda, importe a la derecha. */
 .factura{gap:0}

@@ -114,12 +114,12 @@ export function PlanesInmo() {
 export function PlanesCrm() {
   const { anual } = useContext(Pago);
   return (
-    <Carrusel clase="grid g4">
+    <Carrusel clase="planes cuatro" rv={false}>
       {PLANES_CRM.map((p) => (
-        <article className="card plan-mini" key={p.id}>
-          <h3>{p.nombre}</h3>
-          <p className="dim">{p.usuarios === 1 ? "1 usuario" : `${p.usuarios} usuarios`}</p>
+        <article className="plan plan-mini rv" key={p.id}>
+          <h2 className="plan-nombre">{p.nombre}</h2>
           <Precio cuota={p.cuota} />
+          <p className="plan-para">{p.usuarios === 1 ? "Para 1 usuario" : `Hasta ${p.usuarios} usuarios`}</p>
           <Link
             className="btn ghost plan-cta"
             href={conPago(`/contacto?motivo=crm&plan=${p.id}`, anual)}

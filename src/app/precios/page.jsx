@@ -13,9 +13,9 @@ import {
 const desde = (lista) => Math.min(...lista.map((p) => p.cuota));
 
 export const metadata = meta({
-  titulo: "Precios del CRM inmobiliario y para pymes",
+  titulo: "Precios del CRM para pymes e inmobiliarias",
   descripcion:
-    `CRM inmobiliario desde ${desde(PLANES_INMO)} €/mes y CRM para cualquier negocio desde ${desde(PLANES_CRM)} €/mes, sin permanencia y con la puesta en marcha incluida. Webs, apps y automatizaciones con precio cerrado.`,
+    `CRM para cualquier negocio desde ${desde(PLANES_CRM)} €/mes y CRM inmobiliario desde ${desde(PLANES_INMO)} €/mes, sin permanencia y con la puesta en marcha incluida. Webs, apps y automatizaciones con precio cerrado.`,
   ruta: "/precios",
 });
 
@@ -31,7 +31,7 @@ const ldFaq = {
   })),
 };
 
-/* Lo que vale para todos los planes, en una franja bajo los inmobiliarios. */
+/* Lo que vale para todos los planes, en una franja bajo la cabecera. */
 const CIFRAS = [
   [`${eur(USUARIO_EXTRA)} + IVA`, "Usuario extra al mes"],
   ["Gratis", "Puesta en marcha y migración"],
@@ -47,11 +47,11 @@ export default function Precios() {
         <section className="hero precios-hero">
           <div className="wrap">
             <div className="palabra-cabeza">
-              <span className="eyebrow rv">CRM inmobiliario</span>
+              <span className="eyebrow rv">CRM para cualquier negocio</span>
               <h1 className="sheen palabra-gigante rv">Precios</h1>
             </div>
 
-            <PlanesInmo />
+            <PlanesCrm />
 
             <div className="pago-fila rv">
               <ElegirPago />
@@ -73,17 +73,19 @@ export default function Precios() {
           </div>
         </section>
 
-        <section id="crm-general">
+        <section id="inmobiliarias">
           <div className="wrap stack">
             <div className="head center rv">
-              <span className="eyebrow">Para cualquier negocio</span>
-              <h2 className="sheen">CRM sin los módulos inmobiliarios</h2>
+              <span className="eyebrow">Para inmobiliarias</span>
+              <h2 className="sheen">El CRM que trabaja mientras tú enseñas pisos</h2>
               <p className="lead">
-                Contactos, embudo y tareas. Solo cambia cuántas personas lo usan.
+                Bot de WhatsApp y correo que responde a cualquier hora, captador
+                de Idealista, fotos y tasaciones con IA, y un asistente que
+                conoce tu cartera.
               </p>
               <ElegirPago />
             </div>
-            <PlanesCrm />
+            <PlanesInmo />
           </div>
         </section>
 
