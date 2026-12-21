@@ -11,7 +11,6 @@ const INTERESES = ["CRM", "Web o app", "Automatizaciones", "Auditoría", "Aún n
    /contacto?motivo=auditoria → «Auditoría» ya seleccionado. */
 const POR_MOTIVO = {
   crm: "CRM",
-  asistente: "CRM",
   auditoria: "Auditoría",
   desarrollo: "Web o app",
   automatizaciones: "Automatizaciones",

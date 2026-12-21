@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Pregunta from "../components/Pregunta";
+import Faq from "../components/Faq";
 import Reveal from "../components/Reveal";
-import JsonLd from "../components/JsonLd";
 import { PagoProvider, ElegirPago, PlanesInmo, PlanesCrm, Factura } from "../components/Tarifas";
 import { meta } from "../../datos/seo";
 import {
@@ -17,18 +16,6 @@ export const metadata = meta({
   ruta: "/precios",
 });
 
-/* Las preguntas de la página, también como datos estructurados: Google ya
-   no las enseña desplegadas, pero los asistentes de IA las leen. */
-const ldFaq = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_PRECIOS.map(([q, a]) => ({
-    "@type": "Question",
-    name: q,
-    acceptedAnswer: { "@type": "Answer", text: a },
-  })),
-};
-
 /* Lo que vale para todos los planes, en una franja bajo la cabecera. */
 const CIFRAS = [
   [`${eur(USUARIO_EXTRA)} + IVA`, "Usuario extra al mes"],
@@ -40,7 +27,6 @@ const CIFRAS = [
 export default function Precios() {
   return (
     <Reveal>
-      <JsonLd datos={ldFaq} />
       <PagoProvider>
         <section className="hero precios-hero">
           <div className="wrap">
@@ -77,9 +63,10 @@ export default function Precios() {
               <span className="eyebrow">Para inmobiliarias</span>
               <h2 className="sheen">El CRM que trabaja mientras tú enseñas pisos</h2>
               <p className="lead">
-                Bot de WhatsApp y correo que responde a cualquier hora, captador
-                de Idealista, fotos y tasaciones con IA, y un asistente que
-                conoce tu cartera.
+                Bot de WhatsApp y correo que responde a cualquier hora, publicación
+                en Idealista y portales, fotos y tasaciones con IA, y un asistente que
+                conoce tu cartera.{" "}
+                <Link className="ilink" href="/crm/inmobiliarias">Ver qué hace</Link>.
               </p>
               <ElegirPago />
             </div>
@@ -106,19 +93,7 @@ export default function Precios() {
         </section>
       </PagoProvider>
 
-      <section id="dudas">
-        <div className="wrap stack">
-          <div className="head center rv">
-            <span className="eyebrow">Dudas</span>
-            <h2 className="sheen">Preguntas sobre precios</h2>
-          </div>
-          <div className="faq rv">
-            {FAQ_PRECIOS.map(([q, a]) => (
-              <Pregunta key={q} pregunta={q}>{a}</Pregunta>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Faq titulo="Preguntas sobre precios" preguntas={FAQ_PRECIOS} />
 
       <section>
         <div className="wrap rv">

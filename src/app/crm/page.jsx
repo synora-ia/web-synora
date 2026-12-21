@@ -5,15 +5,19 @@ import { meta, ldServicio } from "../../datos/seo";
 import JsonLd from "../components/JsonLd";
 import Faq from "../components/Faq";
 import { FAQ_CRM } from "../../datos/faq";
-import AgenteDemo from "../components/AgenteDemo";
-import { PRECIO_MINIMO, PLANES_INMO } from "../../datos/precios";
+import TarjetaSector from "../components/TarjetaSector";
+import PanelDemo from "../components/panel-demo/PanelDemo";
+import { PLANES_CRM } from "../../datos/precios";
 
-/* Los planes que traen el asistente, sacados de precios.js. */
-const CON_ASISTENTE = PLANES_INMO.map((p) => p.nombre).join(" e ");
+/* /crm es el CRM para cualquier negocio (Josep, 21/12/2026): solo lo que traen
+   sus planes, sin nombrarlos (eso es de /precios), y sin lo inmobiliario, que
+   tiene su página (/crm/inmobiliarias) y aquí solo su tarjeta en «Por sector». Así cada
+   página va a su búsqueda: «CRM para pymes» aquí, «CRM inmobiliario» allí. */
+const DESDE = Math.min(...PLANES_CRM.map((p) => p.cuota));
 
 export const metadata = meta({
-  titulo: "CRM para pymes a medida, conectado a WhatsApp",
-  descripcion: `CRM para pymes hecho a tu medida: todos tus clientes en un sitio, chatbot de WhatsApp, recordatorios de citas y seguimiento automático. Desde ${PRECIO_MINIMO} €/mes, sin permanencia.`,
+  titulo: "CRM para pymes a medida, sin permanencia",
+  descripcion: `CRM para pymes configurado a cómo trabajas: tus clientes, el embudo de ventas y las tareas del equipo en un mismo sitio. Desde ${DESDE} €/mes, sin permanencia y con la puesta en marcha gratis.`,
   ruta: "/crm",
 });
 
@@ -23,64 +27,57 @@ const PROBLEMAS = [
   ["El equipo lo esquiva", "Si estorba en vez de ayudar, deja de usarse en dos meses."],
 ];
 
-const CAPACIDADES = [
-  {
-    nombre: "Captar",
-    texto: "Que ningún contacto se quede sin respuesta.",
-    modulos: ["Chatbot de WhatsApp", "Chatbot en tu web", "Respuesta inmediata a contactos nuevos"],
-  },
-  {
-    nombre: "Convertir",
-    texto: "Que el interesado no se enfríe por el camino.",
-    modulos: ["Embudo de ventas", "Seguimiento con IA", "Recordatorios automáticos", "Cruce de clientes y producto"],
-  },
-  {
-    nombre: "Gestionar",
-    texto: "Que todo esté en un sitio y lo vea quien tiene que verlo.",
-    modulos: ["Asistente interno con IA", "Pasarela de publicación", "Transcripción de reuniones"],
-  },
-  {
-    nombre: "Decidir",
-    texto: "Que sepas qué está pasando antes de que pase.",
-    modulos: ["Analíticas en tiempo real", "Aviso de clientes en riesgo"],
-  },
-  {
-    nombre: "Tu sector",
-    cuenta: "Específicos",
-    texto: "Módulos que solo tienen sentido en un sector. Por ahora, inmobiliarias.",
-    modulos: ["Tasación con IA", "Captador de particulares", "Pack Inmobiliaria", "Pack Inmobiliaria Pro"],
-  },
+/* Lo que trae: los tres puntos de `incluye` de precios.js, contados. */
+const INCLUYE = [
+  ["Contactos", "Cada cliente con todo su historial: quién es, qué te pidió y qué le dijiste."],
+  ["Embudo de ventas", "En qué punto está cada venta y cuánto tienes en juego, de un vistazo."],
+  ["Tareas del equipo", "Qué toca hacer, a quién y para cuándo. Nada se queda en un pósit."],
 ];
 
+/* La puesta en marcha: lo que precios.js da por incluido (FAQ_PRECIOS). */
+const PASOS = [
+  ["01", "Nos cuentas cómo trabajas", "Media hora, gratis. Sin eso no tocamos nada."],
+  ["02", "Lo configuramos", "Con tus estados, tus campos y tus listas. Ni uno de más."],
+  ["03", "Pasamos tus datos", "Desde donde los tengas: un Excel, otro programa, la agenda del móvil."],
+  ["04", "Enseñamos al equipo", "Para que lo use desde el primer día. También va incluido."],
+];
+
+/* Lo que se contrata aparte, con su página. */
+const SUMAR = [
+  ["Chatbot de WhatsApp", "Atiende, responde y coge citas a cualquier hora, también fuera de horario.", "/automatizaciones", "Cómo funciona el chatbot"],
+  ["Automatizaciones a medida", "Recordatorios, seguimientos y avisos que se hacen solos, conectados con tus herramientas.", "/automatizaciones", "Ver las automatizaciones"],
+];
+
+/* Inmobiliarias, la primera y con enlace: tienen su propio CRM y su página. */
 const SECTORES = [
-  ["Inmobiliarias", "Captación, tasación, embudo."],
-  ["Clínicas", "Agenda, recordatorios, fidelización."],
+  ["Inmobiliarias", "Su propio CRM: portales y WhatsApp.", "/crm/inmobiliarias", "CRM inmobiliario"],
+  ["Clínicas", "Pacientes, citas, fidelización."],
   ["Asesorías y gestorías", "Clientes, documentos, plazos."],
-  ["Restaurantes", "Reservas, confirmación, ficha."],
+  ["Restaurantes", "Reservas, clientes habituales, eventos."],
+  ["Gimnasios", "Socios, altas y bajas, seguimiento."],
 ];
-
-const BARRAS = [36, 54, 43, 70, 61, 82, 96];
 
 export default function Crm() {
   return (
     <Reveal>
-      <JsonLd datos={ldServicio({ nombre: "CRM a medida", tipo: "Desarrollo e implantación de CRM", descripcion: "CRM modular a medida para pymes: captar, convertir, gestionar y decidir, con módulos por sector.", ruta: "/crm", desde: [["CRM a medida", PRECIO_MINIMO]] })} />
+      <JsonLd datos={ldServicio({ nombre: "CRM para pymes", tipo: "Implantación de CRM a medida", descripcion: "CRM para pymes configurado a la medida de cada negocio: contactos con su historial, embudo de ventas y tareas del equipo. La puesta en marcha (configuración, paso de datos y formación) es gratis y no hay permanencia.", ruta: "/crm", desde: [["CRM para pymes", DESDE]] })} />
       <section className="hero">
         <div className="wrap hero-copy">
           <span className="eyebrow rv">CRM para pymes</span>
           <h1 className="sheen rv">
-            Un CRM que se adapta a tu empresa.
+            El CRM para pymes que se adapta a tu empresa.{" "}
             <br />
             <em className="glow-txt">No al revés</em>.
           </h1>
           <p className="lead rv">
-            Se monta con módulos. Contratas lo que tu negocio necesita hoy y
-            añades lo demás cuando toque.
+            Tus clientes, tus ventas y las tareas del equipo en un mismo sitio,
+            configurado a cómo trabajas. Sin permanencia y con la puesta en
+            marcha gratis.
           </p>
           <div className="cta-row rv">
-            <a className="btn" href="#modulos">
-              Ver los módulos
-            </a>
+            <Link className="btn" href="/contacto?motivo=crm">
+              Pedir mi media hora
+            </Link>
             <Link className="btn ghost" href="/precios">
               Ver precios
             </Link>
@@ -88,51 +85,11 @@ export default function Crm() {
         </div>
       </section>
 
-      <section className="flush">
+      {/* El panel del CRM para usarlo: la piel y las pantallas del CRM de
+          verdad, con datos de ejemplo. Solo en pantallas de 900px o más. */}
+      <section className="flush panel-demo-seccion">
         <div className="wrap rv rv-ya">
-          <div className="dash">
-            <div className="dtop">
-              <span className="dot" />
-              <span className="dot" />
-              <span className="dot" />
-              <span className="eyebrow" style={{ marginLeft: 10 }}>
-                panel de ejemplo
-              </span>
-            </div>
-            <div className="dbody">
-              <div className="dside">
-                <i className="act">Resumen</i>
-                <i>Contactos</i>
-                <i>Agenda</i>
-                <i>Seguimiento</i>
-                <i>Equipo</i>
-                <i>Analíticas</i>
-                <i>Módulos</i>
-              </div>
-              <div className="dmain">
-                <div className="kpis">
-                  <div className="kpi">
-                    <span>Contactos hoy</span>
-                    <b>34</b>
-                  </div>
-                  <div className="kpi">
-                    <span>Por responder</span>
-                    <b>2</b>
-                  </div>
-                  <div className="kpi">
-                    <span>Citas</span>
-                    <b>12</b>
-                  </div>
-                </div>
-                <div className="bars" aria-hidden="true">
-                  {BARRAS.map((h, i) => (
-                    <i key={i} style={{ height: `${h}%` }} />
-                  ))}
-                </div>
-                <span className="eyebrow">Contactos nuevos · últimos 7 días</span>
-              </div>
-            </div>
-          </div>
+          <PanelDemo />
         </div>
       </section>
 
@@ -141,7 +98,7 @@ export default function Crm() {
           <div className="head center rv">
             <span className="eyebrow">El problema</span>
             <h2 className="sheen">
-              ¿Probaste un CRM?
+              ¿Probaste un CRM?{" "}
               <br />Seguro que acabaste volviendo al Excel.
             </h2>
           </div>
@@ -155,74 +112,67 @@ export default function Crm() {
           </Carrusel>
           <p className="lead center rv">
             Nosotros lo montamos al revés: primero miramos cómo trabajas,
-            después decidimos qué módulos entran.
+            después lo configuramos a tu manera.
           </p>
         </div>
       </section>
 
-      <section id="modulos">
+      <section id="incluye">
         <div className="wrap stack">
           <div className="head center rv">
-            <span className="eyebrow">Se monta a tu medida</span>
-            <h2 className="sheen">
-              Cinco capacidades.
-              <br />
-              Los módulos que quieras de cada una.
-            </h2>
+            <span className="eyebrow">Qué incluye</span>
+            <h2 className="sheen">Todo lo que necesitas para no perder ni un cliente</h2>
           </div>
-          <div className="rows rv">
-            {CAPACIDADES.map((c) => (
-              <div className="rrow" key={c.nombre}>
-                <div>
-                  <h3>{c.nombre}</h3>
-                  <span className="tick">{c.cuenta ?? `${c.modulos.length} módulos`}</span>
-                </div>
-                <div>
-                  <p>{c.texto}</p>
-                  <div className="tags">
-                    {c.modulos.map((m) => (
-                      <span className="tag" key={m}>
-                        {m}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+          <Carrusel clase="grid g3">
+            {INCLUYE.map(([titulo, texto]) => (
+              <div className="card" key={titulo}>
+                <h3>{titulo}</h3>
+                <p className="dim">{texto}</p>
               </div>
             ))}
-          </div>
+          </Carrusel>
+          <p className="lead center rv">
+            Todos los planes traen lo mismo: solo cambia cuántas personas lo
+            usáis. Desde {DESDE} €/mes, sin permanencia.
+          </p>
           <div className="cta-row center rv">
             <Link className="btn ghost" href="/precios">
-              Ver los planes con su precio
+              Ver precios
             </Link>
           </div>
         </div>
       </section>
 
+      <section id="puesta-en-marcha">
+        <div className="wrap stack">
+          <div className="head center rv">
+            <span className="eyebrow">Puesta en marcha</span>
+            <h2 className="sheen">Te lo dejamos funcionando. Gratis.</h2>
+          </div>
+          <div className="steps rv">
+            {PASOS.map(([n, titulo, texto]) => (
+              <div className="step" key={n}>
+                <span className="n">{n}</span>
+                <h3>{titulo}</h3>
+                <p>{texto}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* La demo de la esfera vivía en la portada. Aquí, junto al resto del
-          CRM, se dice claro que el asistente es de Pro o un módulo aparte. */}
       <section>
         <div className="wrap stack">
           <div className="head center rv">
-            <span className="eyebrow">Asistente interno</span>
-            <h2 className="sheen">Un asistente dentro de tu CRM</h2>
-            <p className="lead">
-              Vive dentro del CRM y hace el trabajo por ti: consulta, apunta,
-              organiza la agenda y pone al día las fichas. Eliges su carácter
-              y decides qué puede tocar y qué no.
-            </p>
-            <p className="agente-plan">
-              Incluido en los planes {CON_ASISTENTE}.
-            </p>
+            <span className="eyebrow">Cuando lo necesites</span>
+            <h2 className="sheen">Y si quieres más, se lo sumamos</h2>
+            <p className="lead">Se contratan aparte y se conectan con tu CRM.</p>
           </div>
-          <div className="rv">
-            <AgenteDemo />
-          </div>
-          <div className="cta-row agente-cta rv">
-            <Link className="btn ghost" href="/contacto?motivo=asistente">
-              Quiero uno en mi negocio
-            </Link>
-          </div>
+          <Carrusel clase="sectors dos">
+            {SUMAR.map(([titulo, texto, href, enlace]) => (
+              <TarjetaSector key={titulo} titulo={titulo} texto={texto} href={href} enlace={enlace} />
+            ))}
+          </Carrusel>
         </div>
       </section>
 
@@ -230,17 +180,14 @@ export default function Crm() {
         <div className="wrap stack">
           <div className="head center rv">
             <span className="eyebrow">Por sector</span>
-            <h2 className="sheen">Cada sector usa unos módulos distintos</h2>
+            <h2 className="sheen">Lo configuramos para tu sector</h2>
             <p className="lead">
-              Los que mejor encajan en cada tipo de negocio.
+              El mismo CRM, ajustado a cómo trabaja cada tipo de negocio.
             </p>
           </div>
-          <Carrusel clase="sectors">
-            {SECTORES.map(([titulo, texto]) => (
-              <div className="card sector" key={titulo}>
-                <h3>{titulo}</h3>
-                <p>{texto}</p>
-              </div>
+          <Carrusel clase="sectors cinco">
+            {SECTORES.map(([titulo, texto, href, enlace]) => (
+              <TarjetaSector key={titulo} titulo={titulo} texto={texto} href={href} enlace={enlace} />
             ))}
           </Carrusel>
         </div>
@@ -252,10 +199,10 @@ export default function Crm() {
         <div className="wrap rv">
           <div className="bigcta">
             <span className="eyebrow">¿Por dónde empiezo?</span>
-            <h2 className="sheen">¿No sabes qué módulos necesitas?</h2>
+            <h2 className="sheen">¿No sabes qué plan necesitas?</h2>
             <p className="lead">
               Normal. Empezamos por media hora, gratis: nos cuentas cómo
-              trabajas y te decimos qué módulos harían falta. Si hay que mirar
+              trabajas y te decimos qué plan encaja. Si hay que mirar
               más a fondo, la auditoría (desde 200 €) se descuenta si seguimos.
             </p>
             <div className="cta-row">

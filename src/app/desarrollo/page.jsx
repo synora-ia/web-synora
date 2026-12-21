@@ -77,7 +77,7 @@ export default function Desarrollo() {
         <div className="wrap hero-copy">
           <span className="eyebrow rv">Diseño de páginas web, tiendas y apps</span>
           <h1 className="sheen rv">
-            No hacemos páginas.
+            No hacemos páginas.{" "}
             <br />
             <em className="glow-txt">Montamos sistemas</em>.
           </h1>
@@ -178,7 +178,7 @@ export default function Desarrollo() {
           <div className="bigcta">
             <span className="eyebrow">Media hora gratis</span>
             <h2 className="sheen">
-              ¿Tienes claro qué quieres montar?
+              ¿Tienes claro qué quieres montar?{" "}
               <br />¿O solo el problema?
             </h2>
             <p className="lead">

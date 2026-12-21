@@ -3,7 +3,7 @@
 import { abreAnimado } from "./abreAnimado";
 
 /* Una pregunta de la FAQ: <details> nativo que se abre y cierra animado,
-   igual que el desplegable de módulos. */
+   con abreAnimado.js. */
 export default function Pregunta({ pregunta, children }) {
   return (
     <details>

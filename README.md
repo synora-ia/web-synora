@@ -21,7 +21,8 @@ src/
     ├── layout.jsx            fuentes, tema, nav y pie comunes
     ├── globals.css           tokens y clases de toda la web
     ├── page.jsx              /                  Inicio
-    ├── crm/                  /crm               (con la demo de la esfera)
+    ├── crm/                  /crm               CRM para pymes (con el panel para probar)
+    │   └── inmobiliarias/    /crm/inmobiliarias (planes inmo y FAQ propia)
     ├── desarrollo/           /desarrollo
     ├── automatizaciones/     /automatizaciones
     ├── precios/              /precios
@@ -31,9 +32,9 @@ src/
     ├── not-found.jsx         404
     ├── opengraph-image.jsx · sitemap.js · robots.js
     └── components/           Nav, Footer, Carrusel, Reveal, FormContacto,
-                              Plegable y Pregunta (desplegables animados),
-                              AgenteDemo + esfera/ (copia del CRM: no se edita
-                              aquí, se recopia entera), Legal, Atmos…
+                              Pregunta (desplegable animado), TarjetaSector,
+                              panel-demo/ (el CRM para probarlo en /crm),
+                              Legal, Atmos…
 ```
 
 ## Fidelidad a la maqueta
@@ -90,15 +91,16 @@ revise la gestoría o un abogado cuando estén los datos reales.
   `meta()` de `src/datos/seo.js`. La imagen que sale en WhatsApp/LinkedIn la
   genera `src/app/opengraph-image.jsx` al compilar.
 - **Datos estructurados**: `Organization` + `WebSite` en la home; `Service` +
-  `BreadcrumbList` en CRM, Desarrollo y Automatizaciones. Los datos legales
+  `BreadcrumbList` en CRM, CRM inmobiliario (migas de tres niveles), Desarrollo
+  y Automatizaciones. Los datos legales
   (razón social, NIF, dirección, correo) entran solos al rellenar `titular.js`.
 - **CSS dentro del HTML** (`experimental.inlineCss` en `next.config.mjs`).
   Medido con Lighthouse en móvil y la red frenada de verdad (4G lenta,
   procesador ×4), el LCP bajó de 2,7–3,0 s a 2,0–2,5 s: había dos hojas de
   estilo que bloqueaban el pintado.
 - **Para asistentes de IA**: `/llms.txt` (resumen en texto, generado desde
-  `precios.js` y `faq.js`), preguntas frecuentes con FAQPage en CRM, Desarrollo,
-  Automatizaciones y Precios, y los planes y precios como `Offer` en los datos
+  `precios.js` y `faq.js`), preguntas frecuentes con FAQPage en CRM, CRM
+  inmobiliario, Desarrollo, Automatizaciones y Precios, y los planes y precios como `Offer` en los datos
   estructurados. Todo el contenido sale en el HTML, sin depender de JavaScript.
 - **IndexNow** (Bing, y con él ChatGPT): tras publicar cambios de texto,
   `node scripts/indexnow.mjs` avisa de todas las páginas del sitemap (o
@@ -110,11 +112,58 @@ revise la gestoría o un abogado cuando estén los datos reales.
   sección de preguntas sigue sirviendo para el visitante y para que te citen
   los asistentes de IA, pero no da «desplegables» en Google.
 
+## El panel para probar (/crm)
+
+`components/panel-demo/` es una copia navegable del CRM para que el visitante
+lo use, **solo con lo que traen los planes de /crm** (`PLANES_CRM` en
+`precios.js`): Inicio, Leads (con el embudo «Por estado» y la ficha),
+Contactos, Tareas (el tablero de la agenda del CRM) y Mi equipo. Nada de
+asistente, bandeja, agenda ni automatizaciones: van en los planes
+inmobiliarios o se contratan aparte, y enseñarlos aquí sería prometer lo que
+el plan no trae. Todo con datos inventados (`datos.js`): cambiar un estado,
+crear o arrastrar una tarea solo cambia lo que se ve.
+
+- **La piel es la del CRM, no la de la web**: los grises oklch, los tonos de
+  estado, Inter 400/500 e iconos Lucide (`lucide-react`), copiados de
+  `dashboard-synora/src/app/globals.css` y `GUIA-DE-ESTILO.md`. Las clases
+  llevan el prefijo `.pd-` (globals.css, «PANEL DE DEMO»). El embudo copia
+  `leads/Leads.jsx` y el tablero `agenda/Tablero.jsx`; si el CRM cambia, se
+  cambia aquí a mano.
+- **Se pinta solo en el navegador** (después de montar): el HTML del servidor
+  lleva un hueco vacío, para que Google y las IA no lean los nombres y las
+  cifras inventadas como contenido de /crm.
+- **Ampliar** lo abre encima de la página (portal a `<body>`); Esc lo cierra.
+- **Por debajo de 900 px no se pinta**: en el móvil no aporta.
+- **No hace scroll en ninguna pantalla**: cada una enseña lo que cabe, y
+  más al ampliar y cuanto más alta sea la pantalla. Las tablas
+  (`TablaQueCabe`) y las columnas de tareas (`CuerpoQueCabe`) miden su alto
+  y enseñan lo que quepa, con «y N más» al final. Lo que no cabe se corta:
+  si se añade algo, hay que probarlo en 1280×820 sin ampliar.
+- El día, la hora del saludo y las fechas de las tareas salen del reloj del
+  visitante.
+- Las tareas se arrastran con el arrastre del navegador (HTML5), sin
+  librerías.
+- **Los avatares** (`public/panel-demo/*.svg`, uno por persona) son Miniavs de
+  DiceBear hechos a mano y guardados como archivo: no hay dependencia. El dibujo
+  es de Webpixels con licencia CC BY 4.0, que pide citarlo: la cita va en el
+  `<metadata>` de cada SVG y no se borra. Qué persona tiene avatar lo dice
+  `fotoDe` (datos.js); las empresas, con iniciales.
+
+## Títulos con salto de línea
+
+Cuando un título lleva `<br />`, la línea de antes acaba en `{" "}`. Sin
+ese espacio, Google y los asistentes leen las dos palabras pegadas
+(«quitartetrabajo»).
+
 ## Pendiente
 
 - Rellenar `src/datos/titular.js` (y con él, el correo del pie y de Contacto).
   Ahí van también `telefono` y `redes` (Instagram, LinkedIn, Google Business):
-  salen solos en los datos estructurados y en `/llms.txt`.
+  salen solos en los datos estructurados (`sameAs`). Urgente: en Google hay
+  otras empresas llamadas Synora y las redes ayudan a que no os confunda.
+- Cambiar el correo de Gmail por uno del dominio (`@synora.es`).
+- Blog y `/sobre-nosotros`: cuando haya artículos y los datos de quién hay
+  detrás (nombre, foto, trayectoria).
 - Poner `CONTACTO_WEBHOOK_URL` en el alojamiento (el n8n de producción).
 - **Precios** (`src/datos/precios.js`): tarifa de diciembre de 2026 (planes
   inmobiliarios y de CRM general, pago mensual o anual, sin IVA). El precio de

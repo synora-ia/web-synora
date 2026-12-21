@@ -3,6 +3,7 @@ const BASE = "https://synora.es";
 const RUTAS = [
   { ruta: "", prioridad: 1 },
   { ruta: "/crm", prioridad: 0.9 },
+  { ruta: "/crm/inmobiliarias", prioridad: 0.9 },
   { ruta: "/desarrollo", prioridad: 0.8 },
   { ruta: "/automatizaciones", prioridad: 0.8 },
   { ruta: "/precios", prioridad: 0.8 },

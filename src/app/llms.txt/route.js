@@ -3,7 +3,7 @@
    Se genera desde los mismos datos que la web (precios.js, faq.js), así que
    si cambia un precio, cambia aquí también. Se construye al compilar. */
 import { PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, MESES_ANUAL, A_MEDIDA, SIN_CRM, FAQ_PRECIOS, NOTA_IVA } from "../../datos/precios";
-import { FAQ_CRM, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
+import { FAQ_CRM, FAQ_INMO, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
 import { SITIO } from "../../datos/seo";
 import { TITULAR } from "../../datos/titular";
 
@@ -28,12 +28,13 @@ export function GET() {
 
 > Synora es una empresa pequeña de España que monta, para pymes, un CRM propio a medida, webs, tiendas online y apps (PWA), y automatizaciones entre las herramientas que ya usan. El objetivo: que ningún cliente se quede sin respuesta y que lo repetitivo se haga solo. Trabaja en español, para negocios de toda España.
 
-Lo que la distingue: el CRM es suyo (no una plantilla de terceros) y se monta por módulos; se conecta con lo que el cliente ya usa; los precios son públicos; no hay permanencia; el precio de cada proyecto se cierra por escrito antes de empezar; y el código de webs y apps es del cliente. Primero se hace una conversación de media hora gratis; la auditoría de procesos (desde 200 €, que se descuenta si se sigue adelante) es el paso siguiente solo si hace falta.
+Lo que la distingue: el CRM es suyo (no una plantilla de terceros) y se configura según cómo trabaja cada negocio; se conecta con lo que el cliente ya usa; los precios son públicos; no hay permanencia; el precio de cada proyecto se cierra por escrito antes de empezar; y el código de webs y apps es del cliente. Primero se hace una conversación de media hora gratis; la auditoría de procesos (desde 200 €, que se descuenta si se sigue adelante) es el paso siguiente solo si hace falta.
 
 ## Páginas
 
 - [Inicio](${U}): qué hace Synora y cómo trabaja.
-- [CRM a medida](${U}/crm): el CRM modular para pymes, con módulos por sector (también inmobiliarias).
+- [CRM para pymes](${U}/crm): CRM a medida para cualquier negocio: contactos con su historial, embudo de ventas y tareas del equipo. Puesta en marcha (configuración, paso de datos y formación) gratis y sin permanencia.
+- [CRM inmobiliario](${U}/crm/inmobiliarias): CRM para inmobiliarias con publicación en Idealista y portales, bot de WhatsApp y correo, editor de fotos y tasaciones con IA.
 - [Webs, tiendas y apps](${U}/desarrollo): desarrollo web a medida, tiendas online y apps PWA para Android e iOS.
 - [Automatizaciones](${U}/automatizaciones): integración de WhatsApp, correo, calendarios, programas de gestión, TPV y facturación.
 - [Precios](${U}/precios): todos los planes y proyectos con su precio.
@@ -45,7 +46,7 @@ ${inmo}
 
 ## Planes del CRM para cualquier negocio
 
-Contactos, embudo y tareas, sin los módulos inmobiliarios.
+Contactos, embudo y tareas, sin las funciones inmobiliarias.
 
 ${general}
 
@@ -62,6 +63,8 @@ ${cuotas}
 ## Preguntas frecuentes
 
 ${preguntas(FAQ_CRM)}
+
+${preguntas(FAQ_INMO)}
 
 ${preguntas(FAQ_DESARROLLO)}
 

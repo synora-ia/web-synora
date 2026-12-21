@@ -79,7 +79,7 @@ export default function Cookies() {
       <p>
         Usamos cookies de <strong>Google Analytics</strong> para contar las
         visitas y saber qué páginas interesan. Solo se instalan si aceptas.{" "}
-        <Link className="ilink" href="/cookies">Más información</Link>
+        <Link className="ilink" href="/cookies">Más sobre las cookies</Link>
       </p>
       <div className="cookies-botones">
         <button type="button" className="cookies-btn" onClick={() => elige(false)}>Rechazar</button>

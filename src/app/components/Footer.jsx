@@ -2,11 +2,12 @@ import Link from "next/link";
 import { TITULAR, TEL, WHATSAPP, TELEFONO_CORTO } from "@/datos/titular";
 import { BotonCookies } from "./Cookies";
 
-/* Previstas pero sin página todavía: Sectores, Proceso y Blog. No se
-   enseñan hasta que existan; cuando estén, se añade aquí una línea por
-   cada una (p. ej. { href: "/blog", label: "Blog" }). */
+/* Cada página que exista, una línea (p. ej. { href: "/blog", label: "Blog" }
+   cuando haya blog). Las de sector van aquí y no en el menú de arriba, que
+   en el móvil ya va justo. */
 const CON_PAGINA = [
   { href: "/crm", label: "CRM" },
+  { href: "/crm/inmobiliarias", label: "CRM inmobiliario" },
   { href: "/desarrollo", label: "Desarrollo" },
   { href: "/automatizaciones", label: "Automatizaciones" },
   { href: "/precios", label: "Precios" },

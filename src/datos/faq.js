@@ -1,5 +1,5 @@
 /* PREGUNTAS FRECUENTES POR PÁGINA
-   Las enseñan CRM, Desarrollo y Automatizaciones (con sus datos estructurados
+   Las enseñan CRM, CRM inmobiliario, Desarrollo y Automatizaciones (con sus datos estructurados
    FAQPage) y las lee /llms.txt. Son las preguntas tal como las haría un dueño
    de pyme, a Google o a un asistente de IA: que la respuesta esté aquí, escrita
    de una vez y con las cifras de precios.js, es lo que hace que nos citen.
@@ -11,17 +11,42 @@ const lista = (xs) => xs.slice(0, -1).join(", ") + " y " + xs.at(-1);
 const proyecto = (n) => A_MEDIDA.find((x) => x.nombre === n)?.precio;
 const cuota = (n) => SIN_CRM.find(([x]) => x === n)?.[2];
 
+/* /crm: el CRM para cualquier negocio. Solo lo que traen sus planes
+   (contactos, embudo y tareas), sin nombrarlos y sin lo inmobiliario, que
+   tiene sus preguntas en FAQ_INMO (21/12/2026). */
+const PERSONAS = { 1: "una persona", 2: "dos personas", 5: "hasta cinco", 10: "hasta diez" };
+const porPersonas = (p) => `${p.cuota} € para ${PERSONAS[p.usuarios] || `hasta ${p.usuarios}`}`;
 export const FAQ_CRM = [
   ["¿Qué es un CRM y para qué le sirve a una pyme?",
-    "Es el programa donde tienes a todos tus clientes en un mismo sitio: quién te ha escrito, qué le dijiste y qué toca hacer ahora. Un buen CRM para pymes, además, hace solo lo repetitivo: contesta al momento a cada contacto nuevo, manda los recordatorios de las citas y hace el seguimiento de quien se enfría."],
+    "Es el programa donde tienes a todos tus clientes en un mismo sitio: quién te ha escrito, qué le dijiste, en qué punto está cada venta y qué le toca hacer a cada persona del equipo. Sustituye al Excel, las libretas y los mensajes sueltos, y hace que nada dependa de la memoria de nadie."],
   ["¿En qué se diferencia el CRM de Synora de uno de suscripción?",
-    "Es nuestro, no una plantilla de terceros. Se monta por módulos según cómo trabaja tu negocio, se conecta con las herramientas que ya usas y, si te falta algo que no existe en ningún catálogo, podemos crear ese módulo."],
-  ["¿Cuánto cuesta el CRM de Synora?",
-    `Para inmobiliarias, ${lista(PLANES_INMO.map((p) => `${p.nombre} cuesta ${p.cuota} €/mes con hasta ${p.usuarios} usuarios`))}. Para cualquier otro negocio, el CRM cuesta ${lista(PLANES_CRM.map((p) => `${p.cuota} €/mes con ${p.usuarios === 1 ? "1 usuario" : `${p.usuarios} usuarios`} (${p.nombre})`))}. Cada usuario más, ${USUARIO_EXTRA} €/mes. Todo sin IVA y sin permanencia; la puesta en marcha es gratis, cada plan trae su saldo de IA al mes y pagando al año tienes 12 meses por ${MESES_ANUAL}.`],
-  ["¿Puedo tener un CRM conectado a WhatsApp Business?",
-    `Sí. El plan ${plan("inmo-completo").nombre} incluye un bot de WhatsApp que atiende a cualquier hora, responde con la información de tu negocio y deja apuntado cada contacto en el CRM, y un bot de correo que pasa los contactos al WhatsApp. En ${plan("inmo-esencial").nombre} se añaden los dos por ${plan("inmo-esencial").extra.cuota} €/mes.`],
+    "Es nuestro, no una plantilla de terceros. Lo configuramos según cómo trabaja tu negocio, con tus estados, tus campos y tus listas; la puesta en marcha es gratis y no hay permanencia."],
+  ["¿Cuánto cuesta un CRM para una pyme con Synora?",
+    `Desde ${Math.min(...PLANES_CRM.map((p) => p.cuota))} €/mes. Todos los planes traen lo mismo (contactos, embudo de ventas y tareas del equipo) y solo cambia cuántas personas lo usan: ${lista(PLANES_CRM.map(porPersonas))}, al mes. Cada persona más, ${USUARIO_EXTRA} €/mes. Todo sin IVA y sin permanencia; la puesta en marcha es gratis y pagando al año tienes 12 meses por ${MESES_ANUAL}.`],
+  ["¿Puedo pasar mis clientes desde un Excel?",
+    "Sí. Pasar tus datos desde donde los tengas (un Excel, otro programa o la agenda del móvil) entra en la puesta en marcha, igual que configurarlo y enseñar a tu equipo a usarlo. No pagas nada por eso."],
+  ["¿Se puede conectar el CRM con WhatsApp?",
+    `Sí, aparte del plan. El chatbot de WhatsApp (${cuota("Chatbot de WhatsApp por su cuenta")}) atiende, responde y coge citas a cualquier hora, y con una automatización a medida (${proyecto("Automatización a medida")}) lo que entra por WhatsApp queda apuntado en el CRM.`],
+  ["¿Hay permanencia?",
+    "No. Te das de baja cuando quieras. Si un día subimos precios, te avisamos con 3 meses de antelación."],
   ["¿Sirve como CRM para mi sector?",
-    "Sí: se monta por módulos según cómo trabaja cada negocio. Sirve para inmobiliarias, clínicas (dentales, de fisioterapia o estética), asesorías y gestorías, gimnasios o restaurantes, entre otros. Para inmobiliarias hay además módulos propios: tasación con IA, captador de propietarios particulares, cruce de clientes con inmuebles y publicación en la web y en portales."],
+    "Sí: lo configuramos según cómo trabaja cada negocio. Sirve para clínicas (dentales, de fisioterapia o estética), asesorías y gestorías, gimnasios o restaurantes, entre otros."],
+];
+
+/* /crm/inmobiliarias. Solo lo que ya cuentan precios.js y el resto de la web. */
+const esencial = () => plan("inmo-esencial");
+const completo = () => plan("inmo-completo");
+export const FAQ_INMO = [
+  ["¿Qué es un CRM inmobiliario?",
+    "Es el programa donde una inmobiliaria tiene juntos sus contactos, sus propiedades y sus visitas: quién preguntó por qué piso, qué se le dijo y qué toca hacer ahora. El de Synora, además, publica los inmuebles en los portales y responde solo a los contactos nuevos."],
+  ["¿Cuánto cuesta el CRM inmobiliario de Synora?",
+    `${esencial().nombre} cuesta ${esencial().cuota} €/mes y ${completo().nombre}, ${completo().cuota} €/mes, los dos con hasta ${esencial().usuarios} usuarios. Cada usuario más, ${USUARIO_EXTRA} €/mes. Sin IVA, sin permanencia y con la puesta en marcha gratis; pagando al año tienes 12 meses por ${MESES_ANUAL}.`],
+  ["¿Publica los inmuebles en Idealista?",
+    `Sí. Das de alta el inmueble una vez y sale en Idealista y en los portales, con la ficha traducida automáticamente. Va incluido desde ${esencial().nombre}.`],
+  ["¿Puede contestar por WhatsApp a los contactos que llegan?",
+    `Sí. El bot de WhatsApp responde a cualquier hora con la información de tus inmuebles y deja el contacto apuntado en el CRM, y el bot de correo pasa al WhatsApp a quien te escribe por email. Van incluidos en ${completo().nombre}; en ${esencial().nombre} se añaden por ${esencial().extra.cuota} €/mes.`],
+  ["¿Puedo pasar mis datos desde otro programa?",
+    "Sí. Pasamos tus contactos e inmuebles desde donde los tengas y enseñamos a tu equipo a usarlo. Va incluido en la puesta en marcha, que es gratis."],
 ];
 
 export const FAQ_DESARROLLO = [

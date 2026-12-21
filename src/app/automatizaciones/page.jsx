@@ -65,7 +65,7 @@ export default function Automatizaciones() {
         <div className="wrap hero-copy">
           <span className="eyebrow rv">Automatización de WhatsApp y procesos con IA</span>
           <h1 className="sheen rv">
-            Tus herramientas ya existen.
+            Tus herramientas ya existen.{" "}
             <br />
             <em className="glow-txt">Solo no se hablan</em>.
           </h1>
@@ -133,7 +133,7 @@ export default function Automatizaciones() {
           <div className="head center rv">
             <span className="eyebrow">El problema</span>
             <h2 className="sheen">
-              Si algo de esto te suena,
+              Si algo de esto te suena,{" "}
               <br />se puede automatizar
             </h2>
           </div>

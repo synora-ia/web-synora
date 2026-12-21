@@ -44,7 +44,7 @@ export default function Nav() {
               /* En la maqueta esto lo marcaba el propio script al cambiar de
                  «página». Aquí sale de la ruta real, así que también acierta
                  al entrar directo por URL o al darle a atrás. */
-              aria-current={pathname === l.href ? "page" : undefined}
+              aria-current={pathname === l.href || pathname.startsWith(`${l.href}/`) ? "page" : undefined}
             >
               {l.label}
             </Link>

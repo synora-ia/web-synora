@@ -3,6 +3,7 @@ import Carrusel from "./components/Carrusel";
 import Reveal from "./components/Reveal";
 import { meta, ldEmpresa } from "../datos/seo";
 import JsonLd from "./components/JsonLd";
+import TarjetaSector from "./components/TarjetaSector";
 import { PLANES_INMO } from "../datos/precios";
 
 export const metadata = meta({
@@ -30,9 +31,9 @@ const PILARES = [
   {
     href: "/crm",
     tick: "01 — CRM",
-    titulo: "Un CRM que se monta por piezas",
+    titulo: "Un CRM que se adapta a ti",
     texto:
-      "Más de quince módulos para captar, vender y organizarte. Empiezas por lo que necesitas y añades cuando toque.",
+      "Contactos, embudo y tareas para cualquier negocio, y un CRM propio para inmobiliarias. Sin permanencia.",
     cta: "Ver el CRM",
     destacado: true,
   },
@@ -63,13 +64,13 @@ const COMPARATIVA = [
 ];
 
 /* Un día cualquiera de un agente, con lo que traen los planes
-   inmobiliarios: lo automático (bots, captador) solo está en ellos. El
+   inmobiliarios: lo automático (los bots, las fotos) solo está en ellos. El
    nombre del plan sale de precios.js. Nada de cifras que no se puedan cumplir. */
 const plan = (id) => PLANES_INMO.find((p) => p.id === id).nombre;
 const LUNES = [
-  ["08:05", "Un propietario a la vista", "El captador encuentra en Idealista un piso de un particular y te avisa antes de que llegue la competencia.", plan("inmo-completo")],
+  ["09:15", "Fotos que venden", "Antes de subir un piso, la IA le quita los muebles viejos y le pone un cielo azul.", plan("inmo-completo")],
   ["11:40", "Publicado y traducido", "Das de alta un piso y sale en Idealista y en los portales, con la ficha ya traducida.", plan("inmo-esencial")],
-  ["17:30", "Se lo preguntas de camino", "Entre visita y visita, le pides por voz al asistente qué tienes mañana y te lo dice.", plan("inmo-esencial")],
+  ["17:30", "La visita, preparada", "Antes de enseñar un piso abres la ficha del cliente: qué busca, qué ha visto y qué te dijo.", plan("inmo-esencial")],
   ["23:40", "WhatsApp a deshora", "Preguntan por un piso cuando ya has cerrado. El bot responde y deja el contacto en el CRM.", plan("inmo-completo")],
 ];
 
@@ -83,7 +84,7 @@ const PASOS = [
 ];
 
 const SECTORES = [
-  ["Inmobiliarias", "Captación 24/7 y tasación con IA."],
+  ["Inmobiliarias", "Captación 24/7 y tasación con IA.", "/crm/inmobiliarias"],
   ["Clínicas", "Dentales, de fisio o estética: agenda, recordatorios y pacientes que vuelven."],
   ["Asesorías y gestorías", "Clientes, documentos y plazos en un solo sitio."],
   ["Restaurantes", "Menos reservas perdidas y ficha de cliente."],
@@ -97,7 +98,7 @@ export default function Inicio() {
         <div className="wrap hero-copy">
           <span className="eyebrow rv">CRM · Desarrollo · Automatizaciones</span>
           <h1 className="sheen rv">
-            Tu negocio no necesita trabajar más,
+            Tu negocio no necesita trabajar más,{" "}
             <br />
             necesita <em className="glow-txt">trabajar solo</em>.
           </h1>
@@ -137,7 +138,7 @@ export default function Inicio() {
           <div className="head center rv">
             <span className="eyebrow">Qué hacemos</span>
             <h2 className="sheen">
-              Tres formas de quitarte
+              Tres formas de quitarte{" "}
               <br />
               trabajo de encima
             </h2>
@@ -175,8 +176,8 @@ export default function Inicio() {
               Lo que pasa solo mientras tú enseñas pisos.
             </p>
             <div className="cta-row">
-              <Link className="btn ghost" href="/precios">
-                Ver qué incluye cada plan
+              <Link className="btn ghost" href="/crm/inmobiliarias">
+                Ver el CRM inmobiliario
               </Link>
             </div>
           </div>
@@ -188,7 +189,7 @@ export default function Inicio() {
                   <h3>{titulo}</h3>
                   <p>{texto}</p>
                 </div>
-                <Link className="lunes-plan" href="/precios">En {plan}</Link>
+                <Link className="lunes-plan" href="/crm/inmobiliarias#planes">En {plan}</Link>
               </li>
             ))}
           </ol>
@@ -247,11 +248,8 @@ export default function Inicio() {
             </p>
           </div>
           <Carrusel clase="sectors">
-            {SECTORES.map(([titulo, texto]) => (
-              <div className="card sector" key={titulo}>
-                <h3>{titulo}</h3>
-                <p>{texto}</p>
-              </div>
+            {SECTORES.map(([titulo, texto, href]) => (
+              <TarjetaSector key={titulo} titulo={titulo} texto={texto} href={href} />
             ))}
           </Carrusel>
         </div>
@@ -272,8 +270,8 @@ export default function Inicio() {
               Sin compromiso. Te decimos qué haría falta y qué no.
             </p>
             <p className="proof">
-              El CRM es nuestro, no una plantilla de terceros. Por eso podemos
-              montarte un módulo que no existe en ningún catálogo.
+              El CRM es nuestro, no una plantilla de terceros. Por eso lo
+              ajustamos a cómo trabajas tú.
             </p>
             <Link className="btn" href="/contacto">
               Pedir mi media hora

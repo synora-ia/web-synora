@@ -89,8 +89,11 @@ export function ldEmpresa() {
   };
 }
 
-/* desde: [[nombre, precio mínimo en €], …] → ofertas «desde X €». */
-export function ldServicio({ nombre, tipo, descripcion, ruta, desde = [] }) {
+/* desde: [[nombre, precio mínimo en €], …] → ofertas «desde X €».
+   padre: [nombre, ruta] si la página cuelga de otra (p. ej. CRM inmobiliario
+   dentro de CRM), para que las migas tengan los tres niveles. */
+export function ldServicio({ nombre, tipo, descripcion, ruta, desde = [], padre }) {
+  const migas = [["Inicio", SITIO.url], ...(padre ? [[padre[0], `${SITIO.url}${padre[1]}`]] : []), [nombre, `${SITIO.url}${ruta}`]];
   const url = `${SITIO.url}${ruta}`;
   return {
     "@context": "https://schema.org",
@@ -116,10 +119,7 @@ export function ldServicio({ nombre, tipo, descripcion, ruta, desde = [] }) {
       },
       {
         "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: SITIO.url },
-          { "@type": "ListItem", position: 2, name: nombre, item: url },
-        ],
+        itemListElement: migas.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
       },
     ],
   };

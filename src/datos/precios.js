@@ -61,7 +61,6 @@ export const PLANES_INMO = [
     incluye: [
       "Bot de WhatsApp que responde a cualquier hora",
       "Bot de correo que pasa los contactos al WhatsApp",
-      "Captador de propietarios en Idealista",
       "Editor de fotos con IA: quitar muebles, amueblar, cielo",
       "Tasaciones con IA y galería",
     ],
@@ -88,7 +87,7 @@ export const EJEMPLO = {
   plan: "inmo-completo",
   quien: "Un agente con todo",
   caso: "Un agente que entra con Inmo Completo: CRM inmobiliario, bots de WhatsApp y correo, editor de fotos y asistente.",
-  etiquetas: ["Bot de WhatsApp", "Bot de correo", "Captador", "Editor de fotos", "Asistente", "Tasaciones"],
+  etiquetas: ["Bot de WhatsApp", "Bot de correo", "Editor de fotos", "Asistente", "Tasaciones"],
 };
 
 /* Proyectos: lo que no es cuota mensual, en el orden en que se enseñan. */
