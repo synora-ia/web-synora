@@ -23,6 +23,7 @@ src/
     ├── page.jsx              /                  Inicio
     ├── crm/                  /crm               CRM para pymes (con el panel para probar)
     │   └── inmobiliarias/    /crm/inmobiliarias (planes inmo y FAQ propia)
+    ├── restaurantes/         /restaurantes (CRM: sala, reservas y WhatsApp, sin precios)
     ├── desarrollo/           /desarrollo
     ├── automatizaciones/     /automatizaciones
     ├── precios/              /precios
@@ -81,6 +82,18 @@ un píxel, un vídeo incrustado o un chat de terceros:
 **Formulario de contacto**: lo recibe `src/app/api/contacto/route.js` y lo
 reenvía al webhook de n8n de `CONTACTO_WEBHOOK_URL` (ver `.env.example`). Sin
 esa variable no se envía nada y el visitante ve un aviso con el correo.
+
+## Seguridad
+
+- **Formulario** (`api/contacto`): solo acepta envíos hechos desde la propia
+  web, de 20 KB como mucho y cinco por conexión cada diez minutos.
+- **Cabeceras** (`next.config.mjs`): la política de contenido solo deja cargar
+  cosas de la propia web y de Google Analytics. Un vídeo, un mapa o un chat de
+  fuera no se verá hasta añadir allí su dirección.
+- **Optimizador de imágenes apagado** (`images.unoptimized`): no se usa
+  `next/image`. Si algún día se usa, valorar antes si compensa encenderlo.
+- **Una vez al mes**: `npm audit`. Los fallos graves de Next salen a menudo y
+  se arreglan subiendo de versión.
 
 Los textos son una base sólida, no asesoramiento jurídico: conviene que los
 revise la gestoría o un abogado cuando estén los datos reales.
@@ -160,7 +173,7 @@ crear o arrastrar una tarea solo cambia lo que se ve.
 - **La piel es la del CRM, no la de la web**: los grises oklch, los tonos de
   estado, Inter 400/500 e iconos Lucide (`lucide-react`), copiados de
   `dashboard-synora/src/app/globals.css` y `GUIA-DE-ESTILO.md`. Las clases
-  llevan el prefijo `.pd-` (globals.css, «PANEL DE DEMO»). El embudo copia
+  llevan el prefijo `.pd-` (`panel.css`, solo la carga /crm). El embudo copia
   `leads/Leads.jsx` y el tablero `agenda/Tablero.jsx`; si el CRM cambia, se
   cambia aquí a mano.
 - **Se pinta solo en el navegador** (después de montar): el HTML del servidor

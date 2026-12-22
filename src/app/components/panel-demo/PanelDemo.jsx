@@ -13,7 +13,7 @@
    · «Ampliar» lo abre encima de la página (portal a <body>, para que no lo
      encierre ningún transform de la animación de entrada). Esc lo cierra.
    · En pantallas de menos de 900 px la sección entera no se pinta
-     (.panel-demo-seccion en globals.css): no aporta en el móvil.
+     (.panel-demo-seccion en panel.css): no aporta en el móvil.
    · El día de la semana, la hora del saludo y las fechas de la agenda
      salen del reloj del visitante, después de montar (sin desajustes de
      hidratación). */

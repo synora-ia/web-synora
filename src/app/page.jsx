@@ -87,7 +87,7 @@ const SECTORES = [
   ["Inmobiliarias", "Captación 24/7 y tasación con IA.", "/crm/inmobiliarias"],
   ["Clínicas", "Dentales, de fisio o estética: agenda, recordatorios y pacientes que vuelven."],
   ["Asesorías y gestorías", "Clientes, documentos y plazos en un solo sitio."],
-  ["Restaurantes", "Menos reservas perdidas y ficha de cliente."],
+  ["Restaurantes", "Sala, reservas y clientes en un mismo sitio.", "/restaurantes"],
 ];
 
 export default function Inicio() {

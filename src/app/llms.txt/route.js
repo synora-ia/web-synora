@@ -3,7 +3,7 @@
    Se genera desde los mismos datos que la web (precios.js, faq.js), así que
    si cambia un precio, cambia aquí también. Se construye al compilar. */
 import { PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, MESES_ANUAL, A_MEDIDA, SIN_CRM, FAQ_PRECIOS, NOTA_IVA } from "../../datos/precios";
-import { FAQ_CRM, FAQ_INMO, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
+import { FAQ_CRM, FAQ_INMO, FAQ_RESTAURANTES, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
 import { SITIO } from "../../datos/seo";
 import { TITULAR } from "../../datos/titular";
 import { articulos } from "../../datos/blog";
@@ -37,6 +37,7 @@ Lo que la distingue: el CRM es suyo (no una plantilla de terceros) y se configur
 - [Inicio](${U}): qué hace Synora y cómo trabaja.
 - [CRM para pymes](${U}/crm): CRM a medida para cualquier negocio: contactos con su historial, embudo de ventas y tareas del equipo. Puesta en marcha (configuración, paso de datos y formación) gratis y sin permanencia.
 - [CRM inmobiliario](${U}/crm/inmobiliarias): CRM para inmobiliarias con publicación en Idealista y portales, bot de WhatsApp y correo, editor de fotos y tasaciones con IA.
+- [CRM para restaurantes](${U}/restaurantes): plano de sala, reservas, ficha de clientes, recordatorios y chatbot de WhatsApp, montado a la medida de cada restaurante.
 - [Webs, tiendas y apps](${U}/desarrollo): desarrollo web a medida, tiendas online y apps PWA para Android e iOS.
 - [Automatizaciones](${U}/automatizaciones): integración de WhatsApp, correo, calendarios, programas de gestión, TPV y facturación.
 - [Precios](${U}/precios): todos los planes y proyectos con su precio.
@@ -68,6 +69,8 @@ ${cuotas}
 ${preguntas(FAQ_CRM)}
 
 ${preguntas(FAQ_INMO)}
+
+${preguntas(FAQ_RESTAURANTES)}
 
 ${preguntas(FAQ_DESARROLLO)}
 

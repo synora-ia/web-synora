@@ -23,6 +23,10 @@
    que se abrió y se restaba de la del servidor, y con el reloj del móvil
    adelantado el mensaje se tiraba en silencio diciendo «gracias».
 
+   Contra abusos (22/12/2026): solo acepta JSON enviado desde la propia web,
+   con un tamaño máximo y `LIMITE` mensajes por conexión cada diez minutos. La
+   cuenta vive en memoria (hay un solo servidor) y se borra al reiniciar.
+
    No se guarda nada aquí ni se escribe en los registros del servidor ningún
    dato personal. */
 
@@ -34,13 +38,58 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const limpia = (v, max) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 const json = (cuerpo, status = 200) => Response.json(cuerpo, { status });
 
-export async function POST(req) {
-  let d;
+const MAX_BYTES = 20_000;
+const LIMITE = 5;
+const LIMITE_COMUN = 30;
+const VENTANA_MS = 10 * 60_000;
+/* Direcciones de red interna: si el proxy no pasa la del visitante, todos
+   llegan con la misma y el tope tiene que ser el de toda la web. */
+const INTERNA = /^(10\.|127\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::|f[cd]|local)/i;
+const envios = new Map(); // conexión → horas de sus últimos envíos
+
+/* El navegador siempre dice desde qué web envía un formulario. */
+function esDeLaWeb(req) {
   try {
-    d = await req.json();
+    return new URL(req.headers.get("origin")).host === (req.headers.get("x-forwarded-host") || req.headers.get("host"));
   } catch {
-    return json({ ok: false, error: "formato" }, 400);
+    return false;
   }
+}
+
+/* La última dirección de la lista es la que pone nuestro proxy; las de antes
+   las puede inventar quien envía. */
+function demasiados(req) {
+  const ahora = Date.now();
+  for (const [ip, horas] of envios) if (ahora - horas.at(-1) > VENTANA_MS) envios.delete(ip);
+  const ip = (req.headers.get("x-forwarded-for") || "local").split(",").at(-1).trim();
+  const horas = (envios.get(ip) || []).filter((h) => ahora - h < VENTANA_MS);
+  if (horas.length >= (INTERNA.test(ip) ? LIMITE_COMUN : LIMITE)) return true;
+  envios.set(ip, [...horas, ahora]);
+  return false;
+}
+
+/* Lee el cuerpo sin pasar del máximo, diga lo que diga su cabecera. */
+async function leeJson(req) {
+  const trozos = [];
+  let total = 0;
+  for await (const t of req.body) {
+    total += t.length;
+    if (total > MAX_BYTES) return null;
+    trozos.push(t);
+  }
+  const d = JSON.parse(Buffer.concat(trozos).toString("utf8"));
+  return d && typeof d === "object" && !Array.isArray(d) ? d : null;
+}
+
+export async function POST(req) {
+  if (!esDeLaWeb(req)) return json({ ok: false, error: "origen" }, 403);
+  if (!req.headers.get("content-type")?.startsWith("application/json")) return json({ ok: false, error: "formato" }, 415);
+
+  let d = null;
+  try {
+    d = await leeJson(req);
+  } catch {}
+  if (!d) return json({ ok: false, error: "formato" }, 400);
 
   /* Bots: si rellenan el campo trampa o envían en menos de 3 s, se les
      responde «ok» igual (para no darles pistas) y no se reenvía nada. */
@@ -55,7 +104,7 @@ export async function POST(req) {
     email: limpia(d.email, MAX.email).toLowerCase(),
     telefono: limpia(d.telefono, MAX.telefono),
     empresa: limpia(d.empresa, MAX.empresa),
-    consulta: String(d.consulta ?? "").trim().slice(0, MAX.consulta),
+    consulta: String(d.consulta ?? "").replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").trim().slice(0, MAX.consulta),
     interes: (Array.isArray(d.interes) ? d.interes : []).filter((i) => INTERESES.includes(i)),
   };
 
@@ -64,6 +113,8 @@ export async function POST(req) {
   if (!EMAIL.test(f.email)) errores.email = "Revisa el correo: así no nos llega.";
   if (f.consulta.length < 10) errores.consulta = "Cuéntanos un poco más (al menos una frase).";
   if (Object.keys(errores).length) return json({ ok: false, errores }, 422);
+
+  if (demasiados(req)) return json({ ok: false, error: "limite" }, 429);
 
   const url = process.env.CONTACTO_WEBHOOK_URL;
   if (!url) return json({ ok: false, error: "sin-conectar" }, 503);

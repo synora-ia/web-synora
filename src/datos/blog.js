@@ -23,7 +23,7 @@ export const SECTORES = {
   pymes: { corto: "Pymes", nombre: "Pymes y autónomos", servicio: CRM },
   inmobiliarias: { corto: "Inmobiliarias", nombre: "Inmobiliarias", servicio: ["/crm/inmobiliarias", "Ver el CRM inmobiliario"] },
   clinicas: { corto: "Clínicas", nombre: "Clínicas y salud", servicio: AUTO },
-  hosteleria: { corto: "Hostelería", nombre: "Hostelería y turismo", servicio: AUTO },
+  hosteleria: { corto: "Hostelería", nombre: "Hostelería y turismo", servicio: ["/restaurantes", "Ver el CRM para restaurantes"] },
   comercio: { corto: "Comercio", nombre: "Comercio y tiendas online", servicio: ["/desarrollo", "Ver webs y tiendas"] },
   talleres: { corto: "Talleres", nombre: "Talleres y automoción", servicio: AUTO },
   asesorias: { corto: "Asesorías", nombre: "Asesorías y despachos", servicio: AUTO },

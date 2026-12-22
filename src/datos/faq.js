@@ -1,5 +1,5 @@
 /* PREGUNTAS FRECUENTES POR PÁGINA
-   Las enseñan CRM, CRM inmobiliario, Desarrollo y Automatizaciones (con sus datos estructurados
+   Las enseñan CRM, CRM inmobiliario, Restaurantes, Desarrollo y Automatizaciones (con sus datos estructurados
    FAQPage) y las lee /llms.txt. Son las preguntas tal como las haría un dueño
    de pyme, a Google o a un asistente de IA: que la respuesta esté aquí, escrita
    de una vez y con las cifras de precios.js, es lo que hace que nos citen.
@@ -47,6 +47,22 @@ export const FAQ_INMO = [
     `Sí. El bot de WhatsApp responde a cualquier hora con la información de tus inmuebles y deja el contacto apuntado en el CRM, y el bot de correo pasa al WhatsApp a quien te escribe por email. Van incluidos en ${completo().nombre}; en ${esencial().nombre} se añaden por ${esencial().extra.cuota} €/mes.`],
   ["¿Puedo pasar mis datos desde otro programa?",
     "Sí. Pasamos tus contactos e inmuebles desde donde los tengas y enseñamos a tu equipo a usarlo. Va incluido en la puesta en marcha, que es gratis."],
+];
+
+/* /restaurantes. Sin precios hasta que haya un plan cerrado (Josep, 22/12/2026). */
+export const FAQ_RESTAURANTES = [
+  ["¿Qué es un CRM para restaurantes?",
+    "Es el programa donde un restaurante tiene juntos la sala, las reservas y los clientes: qué mesas hay libres, quién viene hoy y a qué hora, y qué sabes de cada persona. Sustituye a la libreta, al Excel y a los mensajes repartidos entre varios móviles."],
+  ["¿Puedo ver mi sala en un plano?",
+    "Sí. Se dibuja tu sala tal como es, con sus mesas, la barra y la terraza, y cada mesa se marca como libre, ocupada o reservada. Arriba ves cuántas quedan y para cuántas personas."],
+  ["¿Puede coger reservas por WhatsApp?",
+    "Sí. Un chatbot contesta a cualquier hora, pide nombre, hora y personas y deja la reserva apuntada. Si no sabe responder, la conversación queda guardada para que la siga alguien de tu equipo. Los alérgenos conviene que los confirme siempre una persona."],
+  ["¿Cómo se reducen los no-shows en un restaurante?",
+    "Con un recordatorio el día antes y una forma fácil de cancelar. Quien no puede venir contesta al WhatsApp y tienes tiempo de dar la mesa a otro. No los elimina todos: para grupos grandes o fechas señaladas, muchos restaurantes piden además una tarjeta o una señal."],
+  ["¿Se conecta con CoverManager, TheFork o mi programa de reservas?",
+    "Depende de lo que ese programa y tu plan dejen conectar. Lo comprobamos en la media hora gratis y te decimos sí o no antes de empezar."],
+  ["¿Cuánto se tarda en ponerlo en marcha?",
+    "Depende de lo que haya que conectar. La fecha te la damos por escrito antes de empezar, y se monta sin parar el restaurante: configuramos la sala, pasamos tus clientes y enseñamos a tu equipo."],
 ];
 
 export const FAQ_DESARROLLO = [

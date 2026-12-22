@@ -7,6 +7,7 @@ import Faq from "../components/Faq";
 import { FAQ_CRM } from "../../datos/faq";
 import TarjetaSector from "../components/TarjetaSector";
 import PanelDemo from "../components/panel-demo/PanelDemo";
+import "../components/panel-demo/panel.css";
 import { PLANES_CRM } from "../../datos/precios";
 
 /* /crm es el CRM para cualquier negocio (Josep, 21/12/2026): solo lo que traen
@@ -48,12 +49,12 @@ const SUMAR = [
   ["Automatizaciones a medida", "Recordatorios, seguimientos y avisos que se hacen solos, conectados con tus herramientas.", "/automatizaciones", "Ver las automatizaciones"],
 ];
 
-/* Inmobiliarias, la primera y con enlace: tienen su propio CRM y su página. */
+/* Con enlace, las que tienen página: Inmobiliarias (la primera) y Restaurantes. */
 const SECTORES = [
   ["Inmobiliarias", "Su propio CRM: portales y WhatsApp.", "/crm/inmobiliarias", "CRM inmobiliario"],
   ["Clínicas", "Pacientes, citas, fidelización."],
   ["Asesorías y gestorías", "Clientes, documentos, plazos."],
-  ["Restaurantes", "Reservas, clientes habituales, eventos."],
+  ["Restaurantes", "Sala, reservas y clientes habituales.", "/restaurantes", "CRM para restaurantes"],
   ["Gimnasios", "Socios, altas y bajas, seguimiento."],
 ];
 
