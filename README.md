@@ -112,6 +112,38 @@ revise la gestoría o un abogado cuando estén los datos reales.
   sección de preguntas sigue sirviendo para el visitante y para que te citen
   los asistentes de IA, pero no da «desplegables» en Google.
 
+## Blog
+
+Los artículos son archivos de `contenido/blog/`: `mi-articulo.md` sale en
+`/blog/mi-articulo`. No hay base de datos. Entran solos en el listado, el
+sitemap, `/blog/rss.xml` y `/llms.txt`. El blog se enlaza desde el pie, no
+desde el menú de arriba.
+
+```
+---
+titulo: "Lo que se lee arriba"
+tituloSeo: "Opcional: más corto, para Google (50 caracteres o menos)"
+descripcion: "Entre 120 y 160 caracteres"
+fecha: "2026-12-22"
+actualizado: "2027-01-10"          (opcional: si se corrige algo después)
+sector: "talleres"                 (los que hay, en src/datos/blog.js)
+respuesta: "La respuesta entera en dos o tres frases"
+fuentes: [{"nombre": "INE: …", "url": "https://…"}]
+preguntas: [["¿Pregunta?", "Respuesta."]]
+---
+
+Texto con ## y ### para los apartados, listas, tablas, **negrita** y
+[enlaces](/crm).
+```
+
+- **Los propone n8n** (flujo «Blog Synora · propuesta cada 2 días») como *pull
+  request*. Se lee y se corrige en GitHub: al aceptarla se publica; si se
+  cierra, no sale. El repositorio es público: las propuestas también se ven.
+- **Antes de aceptar**, abre las fuentes y comprueba las cifras y las fechas. El
+  pie de cada artículo dice que se prepara con IA y que las fuentes están enlazadas.
+- Si a un archivo le falta algo, la compilación se para y dice cuál es.
+- Lo pinta `src/app/blog/Texto.jsx`, sin librerías y sin admitir HTML.
+
 ## El panel para probar (/crm)
 
 `components/panel-demo/` es una copia navegable del CRM para que el visitante
@@ -162,8 +194,9 @@ ese espacio, Google y los asistentes leen las dos palabras pegadas
   salen solos en los datos estructurados (`sameAs`). Urgente: en Google hay
   otras empresas llamadas Synora y las redes ayudan a que no os confunda.
 - Cambiar el correo de Gmail por uno del dominio (`@synora.es`).
-- Blog y `/sobre-nosotros`: cuando haya artículos y los datos de quién hay
-  detrás (nombre, foto, trayectoria).
+- `/sobre-nosotros`: cuando estén los datos de quién hay detrás (nombre, foto,
+  trayectoria). Ayudaría también al blog: un artículo firmado por una persona
+  da más confianza que uno firmado por la marca.
 - Poner `CONTACTO_WEBHOOK_URL` en el alojamiento (el n8n de producción).
 - **Precios** (`src/datos/precios.js`): tarifa de diciembre de 2026 (planes
   inmobiliarios y de CRM general, pago mensual o anual, sin IVA). El precio de

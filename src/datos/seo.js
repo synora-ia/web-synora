@@ -18,7 +18,7 @@ export const SITIO = {
   locale: "es_ES",
 };
 
-export function meta({ titulo, descripcion, ruta, absoluto = false }) {
+export function meta({ titulo, descripcion, ruta, absoluto = false, imagen = "/opengraph-image", alt = "Synora — Tu negocio no necesita trabajar más, necesita trabajar solo." }) {
   const tituloCompleto = absoluto ? titulo : `${titulo} · ${SITIO.nombre}`;
   return {
     title: absoluto ? { absolute: titulo } : titulo,
@@ -33,15 +33,15 @@ export function meta({ titulo, descripcion, ruta, absoluto = false }) {
       type: "website",
       /* Explícita: si una página define sus propios datos de compartir,
          Next deja de heredarle la imagen de app/opengraph-image.jsx. */
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Synora — Tu negocio no necesita trabajar más, necesita trabajar solo." }],
+      images: [{ url: imagen, width: 1200, height: 630, alt }],
     },
-    twitter: { card: "summary_large_image", title: tituloCompleto, description: descripcion, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: tituloCompleto, description: descripcion, images: [imagen] },
   };
 }
 
 /* Datos estructurados (JSON-LD). Google recomienda los de la empresa en la
    home; los datos legales entran solos en cuanto se rellenen en titular.js. */
-const ORG_ID = `${SITIO.url}/#empresa`;
+export const ORG_ID = `${SITIO.url}/#empresa`;
 
 export function ldEmpresa() {
   const org = {

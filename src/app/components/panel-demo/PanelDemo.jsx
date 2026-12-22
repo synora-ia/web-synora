@@ -167,7 +167,7 @@ export default function PanelDemo() {
       </div>
       <div className="pd-app">
         <nav className="pd-menu" aria-label="Menú de la demo">
-          <span className="pd-logo">synora<em>.</em></span>
+          <span className="pd-logo">synora.</span>
           {MENU.map((g, gi) => (
             <div key={gi} className="pd-grupo">
               {g.grupo && <span className="pd-grupo-tit">{g.grupo}</span>}

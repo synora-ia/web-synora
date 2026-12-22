@@ -34,7 +34,7 @@ export default function Nav() {
     <div className="navwrap">
       <nav className="nav" aria-label="Principal">
         <Link href="/" className="brand">
-          synora<i>.</i>
+          synora.
         </Link>
         <div className="links" ref={carril}>
           {LINKS.map((l) => (

@@ -2,15 +2,14 @@ import Link from "next/link";
 import { TITULAR, TEL, WHATSAPP, TELEFONO_CORTO } from "@/datos/titular";
 import { BotonCookies } from "./Cookies";
 
-/* Cada página que exista, una línea (p. ej. { href: "/blog", label: "Blog" }
-   cuando haya blog). Las de sector van aquí y no en el menú de arriba, que
-   en el móvil ya va justo. */
+/* Cada página que exista, una línea. El blog va aquí y no en el menú de
+   arriba (Josep, 22/12). A las de sector se llega desde /crm y la portada. */
 const CON_PAGINA = [
   { href: "/crm", label: "CRM" },
-  { href: "/crm/inmobiliarias", label: "CRM inmobiliario" },
   { href: "/desarrollo", label: "Desarrollo" },
   { href: "/automatizaciones", label: "Automatizaciones" },
   { href: "/precios", label: "Precios" },
+  { href: "/blog", label: "Blog" },
   { href: "/contacto", label: "Contacto" },
 ];
 
@@ -29,7 +28,7 @@ export default function Footer() {
         <div className="foot">
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span className="brand" style={{ margin: 0, fontSize: "1.25rem" }}>
-              synora<i>.</i>
+              synora.
             </span>
             <span className="eyebrow">CRM · Desarrollo · Automatizaciones</span>
             {/* Quien duda busca el correo aquí. Sale cuando esté en titular.js. */}

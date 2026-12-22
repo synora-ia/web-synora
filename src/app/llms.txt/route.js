@@ -6,6 +6,7 @@ import { PLANES_INMO, PLANES_CRM, USUARIO_EXTRA, MESES_ANUAL, A_MEDIDA, SIN_CRM,
 import { FAQ_CRM, FAQ_INMO, FAQ_DESARROLLO, FAQ_AUTOMATIZACIONES } from "../../datos/faq";
 import { SITIO } from "../../datos/seo";
 import { TITULAR } from "../../datos/titular";
+import { articulos } from "../../datos/blog";
 
 export const dynamic = "force-static";
 
@@ -21,6 +22,7 @@ export function GET() {
     .join("\n");
   const proyectos = A_MEDIDA.map((x) => `- **${x.nombre}** · ${x.precio}. ${x.texto}${x.extra ? ` ${x.extra}` : ""}`).join("\n");
   const cuotas = SIN_CRM.map(([n, t, p]) => `- **${n}** · ${p}. ${t}.`).join("\n");
+  const blog = articulos().slice(0, 40).map((a) => `- [${a.titulo}](${U}/blog/${a.slug}): ${a.descripcion}`).join("\n");
   const contacto = [TITULAR.email && `- Correo: ${TITULAR.email}`, TITULAR.telefono && `- Teléfono: ${TITULAR.telefono}`]
     .filter(Boolean).join("\n");
 
@@ -39,6 +41,7 @@ Lo que la distingue: el CRM es suyo (no una plantilla de terceros) y se configur
 - [Automatizaciones](${U}/automatizaciones): integración de WhatsApp, correo, calendarios, programas de gestión, TPV y facturación.
 - [Precios](${U}/precios): todos los planes y proyectos con su precio.
 - [Contacto](${U}/contacto): pedir la media hora gratis.
+- [Blog](${U}/blog): CRM, IA y automatización por sectores, con sus fuentes.
 
 ## Planes del CRM inmobiliario
 
@@ -71,6 +74,10 @@ ${preguntas(FAQ_DESARROLLO)}
 ${preguntas(FAQ_AUTOMATIZACIONES)}
 
 ${preguntas(FAQ_PRECIOS)}
+
+## Artículos del blog
+
+${blog}
 
 ## Contacto
 
