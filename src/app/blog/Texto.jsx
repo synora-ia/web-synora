@@ -74,19 +74,42 @@ function bloques(texto) {
   return salida;
 }
 
+const sinAlmohadillas = (l) => l.replace(/^#+\s/, "");
+
+/* Los apartados (##) de un artículo, para el índice. */
+export const indice = (texto) =>
+  bloques(texto)
+    .filter((b) => b.tipo === "titulo" && !b.lineas[0].startsWith("###"))
+    .map((b) => sinAlmohadillas(b.lineas[0]))
+    .map((t) => [ancla(t), t]);
+
+function Bloque({ tipo, lineas }) {
+  if (tipo === "titulo") {
+    const t = sinAlmohadillas(lineas[0]);
+    const T = lineas[0].startsWith("###") ? "h3" : "h2";
+    return <T id={ancla(t)}>{enLinea(t)}</T>;
+  }
+  if (tipo === "lista" || tipo === "orden") {
+    const L = tipo === "lista" ? "ul" : "ol";
+    return <L>{lineas.map((l, j) => <li key={j}>{enLinea(l.replace(/^([-*]|\d+\.)\s/, ""))}</li>)}</L>;
+  }
+  if (tipo === "cita") return <blockquote><p>{enLinea(lineas.map((l) => l.replace(/^>\s?/, "")).join(" "))}</p></blockquote>;
+  if (tipo === "tabla" && lineas.length > 2) return <Tabla lineas={lineas} />;
+  return <p>{enLinea(lineas.join(" "))}</p>;
+}
+
+/* Un <section> por apartado: cada uno entra al llegar a él. El artículo
+   entero no puede ser un solo .rv: en el móvil es tan alto que nunca se
+   vería el 12 % que pide Reveal, y se quedaría invisible. */
 export default function Texto({ children }) {
-  return bloques(children).map(({ tipo, lineas }, i) => {
-    if (tipo === "titulo") {
-      const t = lineas[0].replace(/^#+\s/, "");
-      const T = lineas[0].startsWith("###") ? "h3" : "h2";
-      return <T key={i} id={ancla(t)}>{enLinea(t)}</T>;
-    }
-    if (tipo === "lista" || tipo === "orden") {
-      const L = tipo === "lista" ? "ul" : "ol";
-      return <L key={i}>{lineas.map((l, j) => <li key={j}>{enLinea(l.replace(/^([-*]|\d+\.)\s/, ""))}</li>)}</L>;
-    }
-    if (tipo === "cita") return <blockquote key={i}><p>{enLinea(lineas.map((l) => l.replace(/^>\s?/, "")).join(" "))}</p></blockquote>;
-    if (tipo === "tabla" && lineas.length > 2) return <Tabla key={i} lineas={lineas} />;
-    return <p key={i}>{enLinea(lineas.join(" "))}</p>;
-  });
+  const apartados = [[]];
+  for (const b of bloques(children)) {
+    if (b.tipo === "titulo" && !b.lineas[0].startsWith("###") && apartados.at(-1).length) apartados.push([]);
+    apartados.at(-1).push(b);
+  }
+  return apartados.map((bs, i) => (
+    <section className={i ? "rv" : "rv rv-ya"} key={i}>
+      {bs.map((b, j) => <Bloque key={j} {...b} />)}
+    </section>
+  ));
 }

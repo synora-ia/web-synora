@@ -115,8 +115,10 @@ revise la gestoría o un abogado cuando estén los datos reales.
 ## Blog
 
 Los artículos son archivos de `contenido/blog/`: `mi-articulo.md` sale en
-`/blog/mi-articulo`. No hay base de datos. Entran solos en el listado, el
-sitemap, `/blog/rss.xml` y `/llms.txt`. El blog se enlaza desde el pie, no
+`/blog/mi-articulo`. No hay base de datos. Entran solos en el listado (el
+último en grande y nueve tarjetas por página), en `/blog/sector/<sector>`, el
+sitemap, `/blog/rss.xml` y `/llms.txt`. Un sector con menos de tres artículos
+tiene página, pero va con `noindex`. El blog se enlaza desde el pie, no
 desde el menú de arriba.
 
 ```

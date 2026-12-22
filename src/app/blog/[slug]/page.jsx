@@ -1,7 +1,9 @@
 import Link from "next/link";
-import Texto from "../Texto";
-import Lista from "../Lista";
+import Texto, { indice } from "../Texto";
+import Tarjetas from "../Tarjetas";
 import JsonLd from "../../components/JsonLd";
+import Pregunta from "../../components/Pregunta";
+import Reveal from "../../components/Reveal";
 import { articulos, articulo, relacionados, fechaLarga, ldArticulo, SECTORES } from "@/datos/blog";
 import { meta } from "@/datos/seo";
 
@@ -20,8 +22,13 @@ export default async function Articulo({ params }) {
   const a = articulo((await params).slug);
   const sector = SECTORES[a.sector];
   const otros = relacionados(a);
+  const apartados = [
+    ...indice(a.cuerpo),
+    ...(a.preguntas.length ? [["preguntas", "Preguntas frecuentes"]] : []),
+    ...(a.fuentes.length ? [["fuentes", "Fuentes"]] : []),
+  ];
   return (
-    <>
+    <Reveal>
       <JsonLd datos={ldArticulo(a)} />
       {a.preguntas.length > 0 && (
         <JsonLd
@@ -35,11 +42,11 @@ export default async function Articulo({ params }) {
       <article>
         <header className="legal-hero">
           <div className="wrap articulo-cabeza">
-            <nav className="articulo-migas" aria-label="Estás en">
+            <nav className="articulo-migas rv" aria-label="Estás en">
               <Link href="/">Inicio</Link> / <Link href="/blog">Blog</Link>
             </nav>
-            <h1>{a.titulo}</h1>
-            <p className="articulo-datos">
+            <h1 className="sheen rv">{a.titulo}</h1>
+            <p className="articulo-datos rv">
               <time dateTime={a.fecha}>{fechaLarga(a.fecha)}</time>
               {a.actualizado && a.actualizado !== a.fecha && (
                 <> · Actualizado el <time dateTime={a.actualizado}>{fechaLarga(a.actualizado)}</time></>
@@ -49,49 +56,54 @@ export default async function Articulo({ params }) {
           </div>
         </header>
         <div className="wrap articulo-hueco">
-          <div className="legal articulo">
-            {/* La respuesta entera en las primeras líneas: es lo que lee quien
-                tiene prisa y lo que citan los asistentes de IA. */}
-            <div className="articulo-respuesta">
-              <h2>En resumen</h2>
-              <p>{a.respuesta}</p>
-            </div>
-            <Texto>{a.cuerpo}</Texto>
+          {/* La respuesta entera en las primeras líneas: es lo que lee quien
+              tiene prisa y lo que citan los asistentes de IA. */}
+          <div className="articulo-respuesta rv rv-ya">
+            <h2>En resumen</h2>
+            <p>{a.respuesta}</p>
+          </div>
+          <div className="articulo-cuerpo">
+            <nav className="articulo-indice rv rv-ya" aria-labelledby="indice">
+              <p id="indice">En este artículo</p>
+              <ul>
+                {apartados.map(([id, t]) => <li key={id}><a href={`#${id}`}>{t}</a></li>)}
+              </ul>
+            </nav>
+            <div className="legal articulo">
+              <Texto>{a.cuerpo}</Texto>
 
-            {a.preguntas.length > 0 && (
-              <>
-                <h2 id="preguntas">Preguntas frecuentes</h2>
-                {a.preguntas.map(([q, r]) => (
-                  <div key={q}>
-                    <h3>{q}</h3>
-                    <p>{r}</p>
+              {a.preguntas.length > 0 && (
+                <section className="rv">
+                  <h2 id="preguntas">Preguntas frecuentes</h2>
+                  <div className="faq">
+                    {a.preguntas.map(([q, r]) => <Pregunta key={q} pregunta={q}>{r}</Pregunta>)}
                   </div>
-                ))}
-              </>
-            )}
+                </section>
+              )}
 
-            {a.fuentes.length > 0 && (
-              <>
-                <h2 id="fuentes">Fuentes</h2>
-                <ul>
-                  {a.fuentes.map((f) => (
-                    <li key={f.url}><a href={f.url} target="_blank" rel="noopener noreferrer">{f.nombre}</a></li>
-                  ))}
-                </ul>
-              </>
-            )}
-            <p className="articulo-nota">
-              Preparamos estos artículos con ayuda de inteligencia artificial y
-              enlazamos las fuentes para que puedas comprobarlas. ¿Has visto un
-              error? <Link href="/contacto">Escríbenos</Link>.
-            </p>
+              {a.fuentes.length > 0 && (
+                <section className="rv">
+                  <h2 id="fuentes">Fuentes</h2>
+                  <ul>
+                    {a.fuentes.map((f) => (
+                      <li key={f.url}><a href={f.url} target="_blank" rel="noopener noreferrer">{f.nombre}</a></li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+              <p className="articulo-nota rv">
+                Preparamos estos artículos con ayuda de inteligencia artificial y
+                enlazamos las fuentes para que puedas comprobarlas. ¿Has visto un
+                error? <Link href="/contacto">Escríbenos</Link>.
+              </p>
+            </div>
           </div>
         </div>
       </article>
 
       <section>
         <div className="wrap">
-          <div className="bigcta">
+          <div className="bigcta rv">
             <h2 className="sheen">¿Lo vemos en tu negocio?</h2>
             <p className="lead">
               Media hora gratis: nos cuentas cómo trabajas y te decimos qué
@@ -107,12 +119,12 @@ export default async function Articulo({ params }) {
 
       {otros.length > 0 && (
         <section className="flush">
-          <div className="wrap blog-lista stack">
-            <h2 className="sheen">Sigue leyendo</h2>
-            <Lista articulos={otros} nivel="h3" />
+          <div className="wrap stack">
+            <h2 className="sheen rv">Sigue leyendo</h2>
+            <Tarjetas articulos={otros} nivel="h3" />
           </div>
         </section>
       )}
-    </>
+    </Reveal>
   );
 }

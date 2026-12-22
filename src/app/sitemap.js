@@ -1,4 +1,4 @@
-import { articulos } from "../datos/blog";
+import { articulos, delSector, sectoresVivos, sectorIndexable } from "../datos/blog";
 
 const BASE = "https://synora.es";
 
@@ -28,5 +28,10 @@ export default function sitemap() {
     lastModified: a.actualizado || a.fecha,
     priority: 0.6,
   }));
-  return [...paginas, ...blog];
+  const sectores = sectoresVivos().filter(sectorIndexable).map((s) => ({
+    url: `${BASE}/blog/sector/${s}`,
+    lastModified: delSector(s)[0].fecha,
+    priority: 0.6,
+  }));
+  return [...paginas, ...sectores, ...blog];
 }

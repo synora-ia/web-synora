@@ -1,6 +1,6 @@
-import Lista from "./Lista";
+import Listado from "./Listado";
 import JsonLd from "../components/JsonLd";
-import { articulos } from "@/datos/blog";
+import { articulos, pagina, paginas } from "@/datos/blog";
 import { meta, SITIO, ORG_ID } from "@/datos/seo";
 
 export const metadata = {
@@ -30,20 +30,13 @@ export default function Blog() {
           })),
         }}
       />
-      <section className="legal-hero">
-        <div className="wrap hero-copy">
-          <h1 className="sheen rv">Blog</h1>
-          <p className="lead rv">
-            CRM, inteligencia artificial y automatización, sector por sector:
-            qué cambia y qué puedes hacer en tu negocio.
-          </p>
-        </div>
-      </section>
-      <section className="legal-wrap">
-        <div className="wrap blog-lista">
-          {lista.length ? <Lista articulos={lista} /> : <p className="dim center">Estamos preparando los primeros artículos.</p>}
-        </div>
-      </section>
+      <Listado
+        titulo="Blog"
+        entradilla="CRM, inteligencia artificial y automatización, sector por sector: qué cambia y qué puedes hacer en tu negocio."
+        destacado={lista[0]}
+        articulos={pagina(1)}
+        paginas={paginas()}
+      />
     </>
   );
 }

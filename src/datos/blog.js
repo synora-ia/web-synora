@@ -15,22 +15,22 @@ import { SITIO, ORG_ID } from "./seo";
 
 const CARPETA = path.join(process.cwd(), "contenido", "blog");
 
-/* Sectores: el nombre que se enseña y la página de servicio a la que lleva
+/* Sectores: el nombre que se enseña (y el corto, para tarjetas y filtro) y la página de servicio a la que lleva
    el artículo. Un sector nuevo se añade aquí y en el flujo de n8n. */
 const CRM = ["/crm", "Ver el CRM"];
 const AUTO = ["/automatizaciones", "Ver las automatizaciones"];
 export const SECTORES = {
-  pymes: { nombre: "Pymes y autónomos", servicio: CRM },
-  inmobiliarias: { nombre: "Inmobiliarias", servicio: ["/crm/inmobiliarias", "Ver el CRM inmobiliario"] },
-  clinicas: { nombre: "Clínicas y salud", servicio: AUTO },
-  hosteleria: { nombre: "Hostelería y turismo", servicio: AUTO },
-  comercio: { nombre: "Comercio y tiendas online", servicio: ["/desarrollo", "Ver webs y tiendas"] },
-  talleres: { nombre: "Talleres y automoción", servicio: AUTO },
-  asesorias: { nombre: "Asesorías y despachos", servicio: AUTO },
-  reformas: { nombre: "Construcción y reformas", servicio: CRM },
-  industria: { nombre: "Industria y logística", servicio: AUTO },
-  belleza: { nombre: "Peluquería, estética y gimnasios", servicio: AUTO },
-  formacion: { nombre: "Academias y formación", servicio: CRM },
+  pymes: { corto: "Pymes", nombre: "Pymes y autónomos", servicio: CRM },
+  inmobiliarias: { corto: "Inmobiliarias", nombre: "Inmobiliarias", servicio: ["/crm/inmobiliarias", "Ver el CRM inmobiliario"] },
+  clinicas: { corto: "Clínicas", nombre: "Clínicas y salud", servicio: AUTO },
+  hosteleria: { corto: "Hostelería", nombre: "Hostelería y turismo", servicio: AUTO },
+  comercio: { corto: "Comercio", nombre: "Comercio y tiendas online", servicio: ["/desarrollo", "Ver webs y tiendas"] },
+  talleres: { corto: "Talleres", nombre: "Talleres y automoción", servicio: AUTO },
+  asesorias: { corto: "Asesorías", nombre: "Asesorías y despachos", servicio: AUTO },
+  reformas: { corto: "Reformas", nombre: "Construcción y reformas", servicio: CRM },
+  industria: { corto: "Industria", nombre: "Industria y logística", servicio: AUTO },
+  belleza: { corto: "Belleza y gimnasios", nombre: "Peluquería, estética y gimnasios", servicio: AUTO },
+  formacion: { corto: "Academias", nombre: "Academias y formación", servicio: CRM },
 };
 
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
@@ -76,6 +76,19 @@ export function articulos() {
     .sort((x, y) => y.fecha.localeCompare(x.fecha) || x.slug.localeCompare(y.slug));
 }
 
+/* El listado: en la primera página, el último artículo en grande y nueve
+   tarjetas; en las demás, nueve. */
+const POR_PAGINA = 9;
+export const paginas = () => Math.max(1, Math.ceil((articulos().length - 1) / POR_PAGINA));
+export const pagina = (n) => articulos().slice(1 + (n - 1) * POR_PAGINA, 1 + n * POR_PAGINA);
+
+/* Solo tienen página y filtro los sectores con algún artículo. Hasta que
+   llegan a tres, la página existe pero no se ofrece a los buscadores: con uno
+   o dos enlaces es una página vacía. */
+export const delSector = (s) => articulos().filter((a) => a.sector === s);
+export const sectoresVivos = () => Object.keys(SECTORES).filter((s) => delSector(s).length);
+export const sectorIndexable = (s) => delSector(s).length >= 3;
+
 export const articulo = (slug) => articulos().find((a) => a.slug === slug);
 
 /* Los del mismo sector primero; se completa con los más recientes. */
@@ -86,6 +99,9 @@ export function relacionados(a, cuantos = 3) {
 
 export const fechaLarga = (f) =>
   new Date(`${f}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
+
+export const fechaCorta = (f) =>
+  new Date(`${f}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Madrid" });
 
 export function ldArticulo(a) {
   const url = `${SITIO.url}/blog/${a.slug}`;
