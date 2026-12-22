@@ -12,7 +12,7 @@ import {
   CalendarClock, ChevronRight, Clock, Globe, ListTodo, Mail, PenLine, Phone, Plus, UserRound, X,
 } from "lucide-react";
 import {
-  COLUMNAS, CONTACTOS, EQUIPO, ETIQUETAS, LISTAS, TRAMOS, USUARIA, contactoDe,
+  COLUMNAS, CONTACTOS, EQUIPO, ETIQUETAS, LISTAS, MOVIDO, TRAMOS, USUARIA, contactoDe,
   abierto, euros, fotoDe, iniciales, paraHoy, pendiente, tramoDe,
 } from "./datos";
 
@@ -98,16 +98,18 @@ function TablaQueCabe({ cabeza, filas, columnas, vacio, ampliar }) {
     const tr = el?.querySelector("tbody tr:not(.pd-mas)");
     const th = el?.querySelector("thead tr");
     if (!tr || !th) return;
-    const fila = Math.ceil(tr.getBoundingClientRect().height);
+    const fila = 51; // avatar de 32 + 18 de aire + la raya: el mínimo antes de repartir el sobrante
     const cabeza = Math.ceil(th.getBoundingClientRect().height) + el.offsetHeight - el.clientHeight + 10;
     if (fila !== medidas.fila || cabeza !== medidas.cabeza) setMedidas({ fila, cabeza });
   });
   const caben = alto ? Math.max(1, Math.floor((alto - medidas.cabeza) / medidas.fila)) : filas.length;
   const sobran = filas.length > caben;
   const vistas = sobran ? filas.slice(0, caben - 1) : filas;
+  /* Las filas se reparten el alto que sobra, para no dejar un hueco abajo. */
+  const altoFila = sobran && alto ? Math.floor(((alto - medidas.cabeza) / caben) * 10) / 10 : undefined;
   const faltan = filas.length - vistas.length;
   return (
-    <div ref={ref} className="pd-card pd-tabla-caja">
+    <div ref={ref} className="pd-card pd-tabla-caja" style={altoFila ? { "--pd-fila": `${altoFila}px` } : undefined}>
       <table className="pd-tabla">
         <thead><tr>{cabeza}</tr></thead>
         <tbody>
@@ -131,6 +133,8 @@ function TablaQueCabe({ cabeza, filas, columnas, vacio, ampliar }) {
 /* ── Inicio ───────────────────────────────────────────────────────────── */
 
 export function Inicio({ hoy, leads, tareas, ir, abrirLead }) {
+  const [cajaTres, altoTres] = useAlto();
+  const nItems = Math.max(2, Math.min(8, Math.floor((altoTres - 64) / 61)));
   const abiertos = leads.filter(abierto);
   const enJuego = abiertos.reduce((s, l) => s + l.valor, 0);
   const ganados = leads.filter((l) => l.estado === "GANADO");
@@ -162,12 +166,12 @@ export function Inicio({ hoy, leads, tareas, ir, abrirLead }) {
         <Cifra rotulo="Ganados" valor={ganados.length} pie={euros(ganados.reduce((s, l) => s + l.valor, 0))} tono="ok" />
       </div>
 
-      <div className="pd-tres">
+      <div className="pd-tres" ref={cajaTres}>
         <div className="pd-card">
           <div className="pd-card-cab"><b>Leads nuevos</b><button type="button" className="pd-enlace" onClick={() => ir("leads", "NUEVO")}>Ver todos</button></div>
           {nuevos.length ? (
             <ul className="pd-items">
-              {nuevos.slice(0, 2).map((l) => (
+              {nuevos.slice(0, nItems).map((l) => (
                 <li key={l.id}>
                   <button type="button" className="pd-item" onClick={() => abrirLead(l.id)}>
                     <Avatar nombre={l.nombre} />
@@ -183,7 +187,7 @@ export function Inicio({ hoy, leads, tareas, ir, abrirLead }) {
           <div className="pd-card-cab"><b>Para hoy</b><button type="button" className="pd-enlace" onClick={() => ir("tareas")}>Ver tareas</button></div>
           {deHoy.length ? (
             <ul className="pd-items">
-              {deHoy.slice(0, 2).map((t) => (
+              {deHoy.slice(0, nItems).map((t) => (
                 <li key={t.id}>
                   <button type="button" className="pd-item" onClick={() => ir("tareas")}>
                     <span className="pd-item-txt"><b>{t.titulo}</b><Vence dias={t.vence} base={hoy.base} /></span>
@@ -194,21 +198,32 @@ export function Inicio({ hoy, leads, tareas, ir, abrirLead }) {
             </ul>
           ) : <p className="pd-vacio">Nada para hoy.</p>}
         </div>
-        <div className="pd-card">
-          <div className="pd-card-cab"><b>De dónde vienen</b></div>
-          <ul className="pd-origenes">
-            {origenes.slice(0, 3).map(([origen, n]) => (
-              <li key={origen}>
-                <span className="pd-origen-fila"><span>{origen}</span><span><b>{n}</b> <span className="pd-gris pd-peq">{pct(n)} %</span></span></span>
-                <span className="pd-progreso fina"><i className="pd-bg-invertido" style={{ width: `${(n / origenes[0][1]) * 100}%` }} /></span>
-              </li>
-            ))}
-          </ul>
+        <div className="pd-pila pd-col3">
+          {/* «Lo que se ha movido» solo sale si hay sitio: ver panel.css. */}
+          <div className="pd-card">
+            <div className="pd-card-cab"><b>De dónde vienen</b></div>
+            <ul className="pd-origenes">
+              {origenes.slice(0, Math.max(3, nItems)).map(([origen, n]) => (
+                <li key={origen}>
+                  <span className="pd-origen-fila"><span>{origen}</span><span><b>{n}</b> <span className="pd-gris pd-peq">{pct(n)} %</span></span></span>
+                  <span className="pd-progreso fina"><i className="pd-bg-invertido" style={{ width: `${(n / origenes[0][1]) * 100}%` }} /></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="pd-card pd-movido-caja">
+            <div className="pd-card-cab"><b>Lo que se ha movido</b></div>
+            <ul className="pd-movido">
+              {MOVIDO.map(([quien, que, hora]) => (
+                <li key={que}><b>{quien}</b><span className="pd-gris pd-peq">{hora}</span><span className="pd-gris">{que}</span></li>
+              ))}
+            </ul>
+          </div>
         </div>
       </div>
 
       {/* «Leads por estado» del CRM (inicio/widgets.jsx): la barra partida y su leyenda. */}
-      <div className="pd-card">
+      <div className="pd-card pd-embudo">
         <div className="pd-card-cab"><b>Leads por estado</b><span className="pd-gris pd-peq">{leads.length} leads en total</span></div>
         <div className="pd-barra-partida" aria-hidden="true">
           {TRAMOS.map((t) => {
@@ -266,8 +281,8 @@ export function Leads({ leads, filtro, setFiltro, abrirLead, aviso, ampliar }) {
           ))}
         </div>
       </div>
-      <TablaQueCabe columnas={5} ampliar={ampliar} vacio="Ningún lead en este estado."
-        cabeza={<><th>Lead</th><th>Origen</th><th>Estado</th><th>Último movimiento</th><th className="der">Valor</th></>}
+      <TablaQueCabe columnas={6} ampliar={ampliar} vacio="Ningún lead en este estado."
+        cabeza={<><th>Lead</th><th className="pd-extra">Teléfono</th><th>Origen</th><th>Estado</th><th>Último movimiento</th><th className="der">Valor</th></>}
         filas={visibles.map((l) => (
           <tr key={l.id} onClick={() => abrirLead(l.id)}>
             <td>
@@ -276,6 +291,7 @@ export function Leads({ leads, filtro, setFiltro, abrirLead, aviso, ampliar }) {
                 <b>{l.nombre}</b>
               </button>
             </td>
+            <td className="pd-num pd-extra">{l.tel}</td>
             <td>{l.origen}</td>
             <td><Badge tono={tramoDe(l.estado).tono}>{tramoDe(l.estado).etiqueta}</Badge></td>
             <td className="pd-gris">{l.mov}</td>
@@ -398,8 +414,8 @@ export function Contactos({ aviso, ampliar, abrirContacto }) {
           </button>
         ))}
       </div>
-      <TablaQueCabe columnas={4} ampliar={ampliar} vacio="Nadie en esta lista."
-        cabeza={<><th>Contacto</th><th>Teléfono</th><th>Lista</th><th>Último contacto</th></>}
+      <TablaQueCabe columnas={6} ampliar={ampliar} vacio="Nadie en esta lista."
+        cabeza={<><th>Contacto</th><th>Teléfono</th><th className="pd-extra">Correo</th><th className="pd-extra">Origen</th><th>Lista</th><th>Último contacto</th></>}
         filas={visibles.map((c) => (
           <tr key={c.id} onClick={() => abrirContacto(c.id)}>
             <td>
@@ -408,6 +424,8 @@ export function Contactos({ aviso, ampliar, abrirContacto }) {
               </button>
             </td>
             <td className="pd-num">{c.tel}</td>
+            <td className="pd-gris pd-extra">{c.email}</td>
+            <td className="pd-extra">{c.origen}</td>
             <td><Badge>{c.lista}</Badge></td>
             <td className="pd-gris">{c.ultimo}</td>
           </tr>

@@ -186,6 +186,10 @@ crear o arrastrar una tarea solo cambia lo que se ve.
   (`TablaQueCabe`) y las columnas de tareas (`CuerpoQueCabe`) miden su alto
   y enseñan lo que quepa, con «y N más» al final. Lo que no cabe se corta:
   si se añade algo, hay que probarlo en 1280×820 sin ampliar.
+- **Más datos cuanto más sitio**: en Inicio caben más leads y tareas, y al
+  ampliar salen «Lo que se ha movido» y las columnas extra (`.pd-extra`:
+  teléfono en Leads; correo y origen en Contactos). Los umbrales están juntos
+  en `panel.css`, medidos sobre el hueco del panel (`@container pdzona`).
 - El día, la hora del saludo y las fechas de las tareas salen del reloj del
   visitante.
 - Las tareas se arrastran con el arrastre del navegador (HTML5), sin
