@@ -927,19 +927,20 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
      salía cortada en seco por arriba y por abajo. La fila se agranda por
      dentro (--c-arriba / --c-abajo) lo que mide la sombra y lo devuelve con
      margen negativo: las tarjetas no se mueven ni un píxel.
-     Ese hueco de más se monta encima de lo que hay alrededor (el selector
-     Mensual · Anual de los planes, p. ej.), así que la fila no recibe el dedo
-     (pointer-events:none) y sus tarjetas sí: el deslizamiento sigue
-     funcionando porque empieza siempre en una tarjeta. */
+     Ese hueco de más se monta encima de lo que hay alrededor: lo que se pulsa
+     cerca de una fila tiene que ir por delante (ver `.pago` más abajo).
+     OJO: no poner pointer-events:none en la fila para evitarlo. En iPhone
+     deja de deslizarse aunque sus tarjetas sí reciban el dedo (fallo 183870
+     de WebKit). */
   .carrusel{--c-arriba:16px;--c-abajo:32px;
     display:flex;grid-template-columns:none;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
     scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);
     margin-inline:calc(var(--gut) * -1);
     padding:var(--c-arriba) var(--gut) var(--c-abajo);
     margin-block:calc(4px - var(--c-arriba)) calc(8px - var(--c-abajo));
-    scrollbar-width:none;pointer-events:none}
+    scrollbar-width:none}
   .carrusel::-webkit-scrollbar{display:none}
-  .carrusel > *{flex:0 0 82%;scroll-snap-align:start;pointer-events:auto}
+  .carrusel > *{flex:0 0 82%;scroll-snap-align:start}
   /* Los planes llevan --dash-shadow (0 30px 90px en oscuro): necesitan más. */
   .carrusel.planes{--c-arriba:64px;--c-abajo:148px}
   /* en la fila todas iguales: la del CRM ya no es más ancha que las otras */
@@ -949,7 +950,18 @@ footer{border-top:1px solid var(--line);padding-block:44px;margin-top:40px}
      sangraba hasta los bordes y el móvil ensanchaba la página a ~436px
      (todo se veía con zoom reducido en /precios y /crm/inmobiliarias). */
   .carrusel.planes{max-width:none;margin-inline:calc(var(--gut) * -1);
-    margin-block:calc(4px - var(--c-arriba)) calc(8px - var(--c-abajo))}
+    margin-block:calc(4px - var(--c-arriba)) calc(8px - var(--c-abajo));
+    /* Los planes van centrados, con un trozo igual a cada lado: arranca en
+       el recomendado, que tiene otro antes y otro después. El relleno lateral
+       deja centrar también el primero y el último. */
+    --c-ancho:calc((100vw - 2 * var(--gut)) * .82);
+    padding-inline:calc((100vw - var(--c-ancho)) / 2);scroll-padding-inline:0}
+  .carrusel.planes > *{flex-basis:var(--c-ancho);scroll-snap-align:center}
+  /* De las de los lados asoma poco y el observador de Reveal no las daría por
+     vistas: entran a la vez que la del centro. */
+  .carrusel.planes:has(> .rv.in) > .rv{opacity:1;transform:none}
+  /* Por delante del hueco de la sombra, para que se puedan pulsar. */
+  .pago,.planes-nota{position:relative;z-index:2}
   .lunes-plan{min-height:44px;display:inline-flex;align-items:center}
   /* nada por debajo de 12px en el móvil */
   .plan-puesta,.plan-nombre,.plan-tag{font-size:12px}

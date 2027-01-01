@@ -25,7 +25,10 @@ export default function Carrusel({ clase, rv = true, inicio = 0, children }) {
     if (inicio > 0 && el.scrollWidth > el.clientWidth) {
       const t = el.children[inicio];
       if (t) {
-        el.scrollLeft = t.offsetLeft - el.firstElementChild.offsetLeft;
+        /* Centrada, igual que la deja el imán de los planes (globals.css). */
+        const f = el.getBoundingClientRect();
+        const c = t.getBoundingClientRect();
+        el.scrollLeft += c.left + c.width / 2 - (f.left + f.width / 2);
         setActual(inicio);
       }
     }
